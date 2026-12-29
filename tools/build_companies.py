@@ -29,9 +29,13 @@ def main():
             continue
         names.add(name)
         hit = cache.get(name, {})
+        if not hit and match_url(url):  # a link straight to a careers system needs no detection
+            hit = dict(zip(("ats", "ats_url"), match_url(url)))
         c = Company(name, category, hit.get("careers_url") or url, hit.get("ats", ""), hit.get("ats_url", ""), region)
         if name in fixes:
             ats, ats_url, note = fixes[name]
+            if ats_url and ats == "generic":
+                c.careers_url = ats_url
             if ats == "-":
                 c.active, c.note = False, note
             else:

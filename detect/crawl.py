@@ -14,7 +14,7 @@ CAREER_TEXT = re.compile(
     r"\b(careers?|jobs?|join (us|our team|the team)|work (with|for|at) us|vacanc|current openings?|open (positions?|roles?)"
     r"|opportunit(y|ies)|we.?re hiring|life at|search jobs|view (all )?(jobs|openings|roles)|explore (jobs|roles|opportunit))", re.I)
 CAREER_HREF = re.compile(r"career|/jobs?\b|join-?us|join-?our|work-?with|vacanc|current-?opening|open-?(positions|roles)|hiring|opportunit", re.I)
-DEEP_HREF = re.compile(r"search|opening|vacanc|positions|roles|/jobs?\b|job-?list|current|india|apply|experienced", re.I)
+DEEP_HREF = re.compile(r"search|opening|vacanc|positions|roles|/jobs?\b|(job|career)-?list|current|india|apply|experienced", re.I)
 SKIP = re.compile(r"\.(pdf|docx?|jpe?g|png|svg|zip|mp4)(\?|$)|^(mailto|tel|javascript):|linkedin\.com|naukri\.com|iimjobs\.com"
                   r"|facebook\.com|twitter\.com|x\.com/|instagram\.com|youtube\.com|glassdoor|indeed\.", re.I)
 GUESSES = ["/careers", "/career", "/careers/", "/about-us/careers", "/join-us", "/jobs"]

@@ -179,7 +179,7 @@ async def run_browser(ctx: Context, out: Outcome) -> None:
     try:
         page = Company(**{**out.company.__dict__, "ats": "generic"})
         result = await asyncio.wait_for(REGISTRY["generic"].fetch_browser(ctx, page, out.needs_browser, out.tried), BROWSER_TIMEOUT)
-        out.adapter, out.raw, out.tried, out.structured = "playwright", result.raw, result.tried, False
+        out.adapter, out.raw, out.tried, out.structured, out.note = result.adapter, result.raw, result.tried, False, result.note
         out.relevant = select(out.company, result.jobs)
     except (asyncio.TimeoutError, FetchError) as exc:
         reason = describe(exc) if isinstance(exc, FetchError) else f"timed out after {BROWSER_TIMEOUT}s"

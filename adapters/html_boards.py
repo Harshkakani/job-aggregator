@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from urllib.parse import parse_qs, quote, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -215,13 +215,17 @@ class Avature(DetailFromPage):
     def parse(self, company: Company, page: str, base: str) -> tuple[list[Job], int]:
         soup, out, seen = soup_of(page), [], set()
         for link in soup.select("a[href*='JobDetail']"):
-            url, title = urljoin(base, link["href"]).split("?")[0], text_of(link)
+            url, title = urljoin(base, link["href"]), text_of(link)
+            numbered = re.search(r"[?&]jobId=(\d+)", url)
+            url = url.split("?")[0] + (f"?jobId={numbered[1]}" if numbered else "")
             if url in seen or not title or re.match(r"(?i)(apply|view|read more|learn more|details)", title):
                 continue
             seen.add(url)
             row = link.find_parent(["article", "li", "tr"]) or link.parent.parent
             place = row.select_one(".list-item-location, [class*='location'], [class*='Location']") or row.select_one("[class*='subtitle']")
-            m = re.search(r"/(\d+)/?$", url)
+            pin = row.select_one("img[alt*='Location']")
+            place = place or (pin.parent if pin else None)
+            m = numbered or re.search(r"/(\d+)/?$", url)
             out.append(self.job(company, title, url, location=text_of(place), job_id=m.group(1) if m else "", scope=urlsplit(base).hostname))
         m = re.search(r"\bof\s+([\d,]+)\b", text_of(soup.select_one("[class*='pagination'], [class*='results'] [class*='legend'], .list-controls__text")))
         return out, int(m.group(1).replace(",", "")) if m else 0
@@ -465,45 +469,24 @@ class Taleo(Adapter):
 
 @register
 class Radancy(DetailFromPage):
-    """Radancy (TalentBrew) career sites: /search-jobs pages with a job list."""
+    """Radancy (TalentBrew) career sites. Their search pages are often closed to robots, but the sitemap lists every job
+    as /job/<city>/<title>/<organisation>/<id>, which is all we need in one request."""
 
     name = "radancy"
 
-    def parse(self, company: Company, page: str, base: str) -> tuple[list[Job], int]:
-        soup, out, seen = soup_of(page), [], set()
-        for link in soup.select("a[href*='/job/']"):
-            url = urljoin(base, link["href"])
-            title = text_of(link.find(["h2", "h3"])) or text_of(link)
-            if url in seen or not title:
-                continue
-            seen.add(url)
-            row = link.find_parent("li") or link
-            place = link.select_one("[class*='location']") or row.select_one("[class*='location']")
-            when = row.select_one("[class*='date']")
-            out.append(self.job(company, title, url, location=text_of(place), job_id=link.get("data-job-id") or url.rstrip("/").rsplit("/", 1)[-1],
-                                posted=text_of(when), scope=urlsplit(base).hostname))
-        block = soup.select_one("#search-results, [data-total-results]")
-        total = (block.get("data-total-results") or block.get("data-total-job-results")) if block else None
-        return out, int(total) if total and str(total).isdigit() else 0
+    def parse(self, company: Company, xml: str) -> list[Job]:
+        from .generic import sitemap_entries  # generic.py imports this module
+        out = []
+        for url, _ in sitemap_entries(xml)[0]:  # lastmod changes daily, so it is not a posting date
+            m = re.search(r"/job/([^/]+)/([^/]+)/\d+/(\d+)/?$", urlsplit(url).path)
+            if m:
+                out.append(self.job(company, unquote(m[2]).replace("-", " ").title(), url, location=unquote(m[1]).replace("-", " ").title(),
+                                    job_id=m[3], scope=urlsplit(url).hostname))
+        return out
 
     async def fetch(self, ctx: Context, company: Company) -> FetchResult:
         parts = urlsplit(company.ats_url)
-        lang = re.match(r"/(\w\w(?:-\w\w)?)(?:/|$)", parts.path)
-        root = f"{parts.scheme}://{parts.netloc}" + (f"/{lang.group(1)}" if lang else "")
-        jobs, complete, everything = {}, True, 0
-        for place in ("India", "Singapore", "United Arab Emirates"):
-            number = 1
-            while True:
-                page = await ctx.http.get(f"{root}/search-jobs/{quote(place)}?p={number}")
-                batch, total = self.parse(company, page.text, page.url)
-                if number == 1:
-                    everything += total or len(batch)
-                fresh = [j for j in batch if j.url not in jobs]
-                jobs.update({j.url: j for j in fresh})
-                number += 1
-                if not fresh or len(batch) < 5:
-                    break
-                if number > 40 or (ctx.incremental and number > 4):
-                    complete = False
-                    break
-        return FetchResult(list(jobs.values()), complete, everything)
+        jobs = self.parse(company, (await ctx.http.get(f"{parts.scheme}://{parts.netloc}/sitemap.xml")).text)
+        if not jobs:
+            raise FetchError("no jobs in the Radancy sitemap")
+        return FetchResult(jobs)

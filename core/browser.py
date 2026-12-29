@@ -101,17 +101,22 @@ class Browser:
             try:
                 await page.route("**/*", route)
                 try:
-                    resp = await page.goto(url, wait_until="domcontentloaded", timeout=timeout * 1000)
+                    resp = await page.goto(url, wait_until="commit", timeout=timeout * 1000)
                 except Exception as exc:
                     raise NetworkError(f"browser could not open {url}: {str(exc).splitlines()[0][:120]}") from exc
                 if resp is not None and resp.status in (401, 403, 429):
                     raise Blocked(f"HTTP {resp.status} in browser at {url}")
-                try:
-                    await page.wait_for_load_state("networkidle", timeout=timeout * 600)
-                except Exception:
-                    pass
+                for state, share in (("domcontentloaded", 700), ("networkidle", 500)):
+                    try:
+                        await page.wait_for_load_state(state, timeout=timeout * share)
+                    except Exception:  # slow page: read whatever has loaded
+                        pass
                 await page.wait_for_timeout(int(settle * 1000))
-                out.html = await page.content()
+                try:
+                    out.html = await page.content()
+                except Exception:  # still navigating
+                    await page.wait_for_timeout(3000)
+                    out.html = await page.content()
                 for frame in page.frames[1:]:
                     try:
                         out.html += f"\n<!-- frame {frame.url} -->\n" + await frame.content()

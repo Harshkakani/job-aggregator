@@ -153,6 +153,11 @@ DSP Family Office | https://www.dspgroup.in/ | IN
 Piramal | https://www.piramal.com/careers/ | IN
 Piramal Finance | https://www.piramalfinance.com/careers | IN
 [Global bank & asset manager centres]
+SEI | https://seic.wd1.myworkdayjobs.com/SEI_Global_Services | GL
+Manulife Investment Management | https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs | GL
+Nuveen / TIAA India | https://tiaa.wd1.myworkdayjobs.com/Search | GL
+Broadridge | https://broadridge.wd5.myworkdayjobs.com/Careers | GL
+Blue Owl Capital | https://blueowl.wd1.myworkdayjobs.com/BlueOwl | GL
 JPMorgan Chase | https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs | GL
 Morgan Stanley | https://morganstanley.eightfold.ai/careers | GL
 Goldman Sachs | https://higher.gs.com/results | GL
@@ -210,6 +215,7 @@ Balyasny | https://www.bamfunds.com/careers | GL
 ExodusPoint | https://www.exoduspoint.com/careers | GL
 Schonfeld | https://www.schonfeld.com/careers | GL
 [Research KPOs, ratings & data]
+Wood Mackenzie | https://woodmac.wd3.myworkdayjobs.com/woodmaccareers | GL
 CRISIL | https://www.crisil.com/en/home/careers.html | IN
 ICRA | https://www.icra.in/ | IN
 ICRA Analytics | https://www.icraanalytics.com/ | IN
@@ -283,6 +289,8 @@ Ocorian | https://www.ocorian.com/careers | GL
 Vistra | https://www.vistra.com/careers | GL
 JTC Group | https://www.jtcgroup.com/careers/ | GL
 [Big 4 & mid-tier advisory, valuation, restructuring]
+Portage Point Partners | https://jobs.lever.co/portagepointpartners | GL
+Marsh McLennan (Mercer, Oliver Wyman) | https://marsh.wd1.myworkdayjobs.com/MMC | GL
 Deloitte India | https://southasiacareers.deloitte.com/ | IN
 Deloitte USI | https://usijobs.deloitte.com/ | IN
 EY | https://careers.ey.com/search/?locationsearch=India | GL

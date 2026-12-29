@@ -10,13 +10,19 @@ from bs4 import BeautifulSoup
 
 from core.http import Blocked, FetchError, HttpStatus, RobotsDisallowed, registrable_domain
 from core.models import Company, FetchResult, Job
+from detect.crawl import DEEP_HREF, career_links
+from detect.fingerprints import find_ats
 from normalize import clean_text, extract_experience, is_relevant, locate, parse_date
-from .base import Adapter, Context, join_places, register
+from .base import REGISTRY, Adapter, Context, join_places, register
 
 JOB_PATH = re.compile(r"/(job|jobs|career|careers|vacanc\w+|opening\w*|position\w*|opportunit\w+|current-openings?|job-?description\w*|jobdetails?|join-us)/[^/?#]{4,}", re.I)
 NOT_JOB = re.compile(r"/(category|categories|tag|page|author|feed|blog|news|life|culture|benefits|faq|team|people|search|login|privacy|departments?|locations?|students?|graduates?)(/|$)"
                      r"|\.(pdf|jpe?g|png|docx?)$", re.I)
 MAX_DETAIL = 25
+
+
+class NoCareersPage(FetchError):
+    kind = "no careers page"
 
 
 # -- (a) JobPosting JSON-LD ----------------------------------------------------------
@@ -98,6 +104,12 @@ def slug_title(url: str) -> str:
     return re.sub(r"\.(html?|aspx|php)$", "", re.sub(r"[-_+]+", " ", parts[-1])) if parts else ""
 
 
+def city_in_path(url: str) -> str:
+    """Some sites use /job/<city>/<title>/<id>."""
+    m = re.search(r"/jobs?/([a-z][a-z-]{2,30})/[^/]*-[^/]*/[\w-]*\d[\w-]*/?$", urlsplit(url).path, re.I)
+    return m[1].replace("-", " ").title() if m else ""
+
+
 async def sitemap_jobs(ctx: Context, company: Company, url: str, label: str) -> FetchResult:
     """List jobs from a sitemap. The URL slug is used to pick candidates, and each candidate page is then read once."""
     xml = (await ctx.http.get(url)).text
@@ -110,13 +122,15 @@ async def sitemap_jobs(ctx: Context, company: Company, url: str, label: str) -> 
     picked = [(u, d) for u, d in jobs_only if is_relevant(slug_title(u), company.category)]
     here = [(u, d) for u, d in picked if locate(slug_title(u), "GL").keep] if label == "successfactors" else picked
     out = []
-    for link, when in here[:MAX_DETAIL * 3]:
+    if len({str(d)[:10] for _, d in jobs_only}) == 1 and len(jobs_only) > 5:
+        here = [(u, "") for u, _ in here]  # every page has today's date: that is the sitemap build, not the posting date
+    for link, when in here[:MAX_DETAIL * 6]:
         m = re.search(r"/(\d{5,})/?$", link)
         # SuccessFactors slugs start with the city: /job/Mumbai-Senior-Analyst-MH/123/
-        place = locate(slug_title(link), "GL").city if label == "successfactors" else ""
+        place = locate(slug_title(link), "GL").city if label == "successfactors" else city_in_path(link)
         out.append(adapter.job(company, slug_title(link).title(), link, location=place, job_id=m.group(1) if m else "", posted=when,
                                scope=urlsplit(link).hostname, from_slug=True))
-    return FetchResult(out, len(here) <= MAX_DETAIL * 3, len(jobs_only), adapter=label if label == "successfactors" else "sitemap")
+    return FetchResult(out, len(here) <= MAX_DETAIL * 6, len(jobs_only), adapter=label if label == "successfactors" else "sitemap")
 
 
 def rss_jobs(adapter: Adapter, company: Company, xml: str, base: str) -> list[Job]:
@@ -138,7 +152,7 @@ _GENERIC_TEXT = re.compile(r"^(apply( now| here| online)?|view( job| details| mo
                            r"|open positions?|current openings?|careers?|jobs?|join us|home|contact.*|back.*|next|previous|\d+)\W*$", re.I)
 _PLACE_CLASS = re.compile(r"location|city|place|office", re.I)
 _HEADING = ["h1", "h2", "h3", "h4", "h5", "h6", "strong", "b", "button", "summary", "dt"]
-_CLASS_TITLE = re.compile(r"(job|position|opening|career|vacancy|role|accordion|card)[-_]?\w*(title|name|heading|header|btn|button)|^title$|panel-title", re.I)
+_CLASS_TITLE = re.compile(r"(job|position|opening|career|vacancy|role|accordion|card)[-_]?\w*(title|name|head|heading|header|btn|button)|^title$|panel-title", re.I)
 
 
 def html_jobs(adapter: Adapter, company: Company, page: str, base: str) -> list[Job]:
@@ -198,10 +212,15 @@ def html_jobs(adapter: Adapter, company: Company, page: str, base: str) -> list[
             title = clean_text(heading.get_text(" ")) if heading else slug_title(url).title()
         add(title, url, link)
     # Many small firms list openings as plain headings or accordions with no page of their own.
-    for tag in soup.find_all(_HEADING) + soup.find_all(class_=_CLASS_TITLE) + soup.select("table td:first-child, table td:nth-child(2), li > span:first-child"):
+    for tag in soup.find_all(_HEADING) + soup.find_all(class_=_CLASS_TITLE) + soup.select("table td:first-child, table td:nth-child(2), tbody th, li > span:first-child"):
         title = clean_text(tag.get_text(" "))
         if 5 <= len(title) <= 90 and looks_like_title(title, company.category):
             add(title, base + "#" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), tag)
+    # Job descriptions offered as documents: "JD - Research Associate.pdf"
+    for link in soup.find_all("a", href=re.compile(r"\.(pdf|docx?)(\?|$)", re.I)):
+        title = re.sub(r"(?i)^\s*(jd|job description)\s*[-–:]*\s*", "", clean_text(link.get_text(" ")))
+        if 5 <= len(title) <= 90 and looks_like_title(title, company.category):
+            add(title, urljoin(base, link["href"]), link)
     return out
 
 
@@ -226,7 +245,13 @@ class GenericPage(Adapter):
 
     async def fetch(self, ctx: Context, company: Company) -> FetchResult:
         url, tried = company.ats_url or company.careers_url, []
-        page = await ctx.http.get(url)
+        try:
+            page = await ctx.http.get(url)
+        except HttpStatus as exc:
+            tried.append(f"careers page: {exc}")
+            page = await self._find_page(ctx, url, tried)
+            if page is None:
+                raise NoCareersPage(f"{url} no longer exists ({exc.args[0][:8]}) and the home page has no working careers link") from exc
         # (a) structured data
         jobs = [j for j in (posting_to_job(self, company, p, page.url) for p in job_postings(page.text)) if j]
         if jobs:
@@ -259,15 +284,58 @@ class GenericPage(Adapter):
             if fresh:
                 found_map.jobs, found_map.tried = fresh, tried + ["sitemap"]
                 return found_map
+        # The careers page often only links to the list of openings.
+        browse = page.url
+        for link in career_links(page.text, page.url):
+            if DEEP_HREF.search(link) and link.rstrip("/") != page.url.rstrip("/") and registrable_domain(link) == registrable_domain(page.url):
+                browse = link
+                try:
+                    deeper = await ctx.http.get(link)
+                except FetchError as exc:
+                    tried.append(f"{link}: {exc.kind}")
+                    browse = page.url
+                    break
+                jobs = [j for j in (posting_to_job(self, company, p, deeper.url) for p in job_postings(deeper.text)) if j] or html_jobs(self, company, deeper.text, deeper.url)
+                if jobs:
+                    return FetchResult(jobs, adapter="html", tried=tried + [f"HTML {deeper.url}"])
+                break
         tried += ["sitemap: no matching job pages", "HTML: no job titles"]
         # (d) headless browser: run by the pipeline in its own queue, so slow pages cannot hold up the rest
-        return FetchResult([], adapter="html", tried=tried, needs_browser=page.url)
+        return FetchResult([], adapter="html", tried=tried, needs_browser=browse)
 
     async def fetch_browser(self, ctx: Context, company: Company, url: str, tried: list[str]) -> FetchResult:
         view = await ctx.browser.render(url, timeout=40)
         jobs = [j for j in (posting_to_job(self, company, p, view.url) for p in job_postings(view.html)) if j]
         jobs = jobs or json_jobs(self, company, view.json, view.url) or html_jobs(self, company, view.html, view.url)
+        if not jobs:  # the finished page may reveal a careers system that the raw HTML did not
+            for ats, ats_url in find_ats(view.html, view.url):
+                if ats_url and ats in REGISTRY and ats not in ("generic", "getro", "consider") and not registrable_domain(ats_url) == registrable_domain(company.ats_url or "https://none.invalid"):
+                    try:
+                        found = await REGISTRY[ats].fetch(ctx, Company(**{**company.__dict__, "ats": ats, "ats_url": ats_url}))
+                    except (FetchError, KeyError, TypeError, ValueError, AttributeError) as exc:
+                        tried = tried + [f"{ats} {ats_url}: {type(exc).__name__}"]
+                        continue
+                    found.adapter, found.tried, found.note = ats, tried + [f"Playwright found {ats}"], f"{ats} board found by the browser: {ats_url}"
+                    return found
         return FetchResult(jobs, adapter="playwright", tried=tried + ["Playwright" if jobs else "Playwright: no job titles"])
+
+    @staticmethod
+    async def _find_page(ctx: Context, url: str, tried: list[str]):
+        """The careers link is dead: look for the current one on the home page."""
+        root = "{0.scheme}://{0.netloc}/".format(urlsplit(url))
+        try:
+            home = await ctx.http.get(root)
+        except FetchError as exc:
+            tried.append(f"home page: {exc.kind}")
+            return None
+        for link in career_links(home.text, home.url)[:3]:
+            if link.rstrip("/") != url.rstrip("/"):
+                try:
+                    return await ctx.http.get(link)
+                except FetchError as exc:
+                    tried.append(f"{link}: {exc.kind}")
+        tried.append("home page: no careers link")
+        return None
 
     @staticmethod
     def _feeds(page: str, base: str) -> list[str]:

@@ -5,10 +5,13 @@ import asyncio
 import json as jsonlib
 import logging
 import re
+import ssl
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
+import certifi
 import httpx
 import tldextract
 from protego import Protego
@@ -58,6 +61,10 @@ def registrable_domain(url: str) -> str:
     host = (urlsplit(url).hostname or url).lower()
     parts = _extract(host)
     return f"{parts.domain}.{parts.suffix}" if parts.suffix else host
+
+
+# Project rule: these sites are never fetched, whatever their robots.txt says. Their job-alert emails are the only route.
+NEVER = {"linkedin.com", "naukri.com", "iimjobs.com", "hirist.com", "hirist.tech"}
 
 
 class DomainLimiter:
@@ -111,6 +118,13 @@ class Response:
             raise FetchError(f"expected JSON at {self.url}, got: {self.text[:80]!r}") from exc
 
 
+def tls_context() -> ssl.SSLContext:
+    """Normal verification, plus intermediates that some sites forget to send (they must still chain to a trusted root)."""
+    context = ssl.create_default_context(cafile=certifi.where())
+    context.load_verify_locations(cafile=str(Path(__file__).parent.parent / "config" / "intermediates.pem"))
+    return context
+
+
 class Http:
     def __init__(self, timeout: float = 25.0, retries: int = 2, limiter: DomainLimiter | None = None):
         self.limiter = limiter or DomainLimiter()
@@ -120,6 +134,7 @@ class Http:
         self._robots_locks: dict[str, asyncio.Lock] = {}
         self.client = httpx.AsyncClient(
             http2=False,
+            verify=tls_context(),
             follow_redirects=False,
             timeout=httpx.Timeout(timeout, connect=12.0),
             limits=httpx.Limits(max_connections=200, max_keepalive_connections=60),
@@ -188,6 +203,8 @@ class Http:
         attempt = 0
         redirects = 0
         while True:
+            if registrable_domain(url) in NEVER:
+                raise RobotsDisallowed(f"{registrable_domain(url)} is never read directly (project rule)")
             if not await self.allowed(url):
                 raise RobotsDisallowed(f"robots.txt disallows {url}")
             await self.limiter.wait(url)

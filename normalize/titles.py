@@ -23,7 +23,7 @@ INCLUDE = re.compile(r"""
      |investments$|^investments?\b|(vp|avp|director|head|manager|principal|associate|analyst|intern)\b[\s,:|/(-]+(of\s+)?(\w+\s+)?investments?
      |portfolio\s+(manager|management|construction|strategist|monitoring|advis\w+|specialist|risk|analytics|counsell?or|associate|review)|asset\ (management|allocation)|fund\s+(manager|management|analyst|research|selection|raising|analysis)|fundraising
      |family\ office|wealth\ (research|advisory|management\ analyst)|alternative\ investments?|hedge\ funds?|pms\b|aif\b
-     |credit\s+(research|analyst|analysis|rating|ratings|risk|associate|officer|underwrit\w+|strateg\w+|investments?|portfolio)|ratings?\s+(analyst|associate)|structured\ finance|project\ finance
+     |credit\s+(research|analyst|analysis|rating|ratings|risk|associate|officer|underwrit\w+|strateg\w+|investments?|portfolio)|ratings?\s+(analyst|associate)|(analyst|associate|manager)\b.*\bratings\b|structured\ finance|project\ finance
      |financial\s+(analyst|model\w*|analysis)|(merchant|corporate|wholesale)\s+bank(ing|er)|equity\s+(strategist|analyst|strategy|derivatives|capital)|equities\b|economist
      |quant(itative)?\s+(research\w*|analyst|strategist|trader|modell?er)|(investment|equity|credit|macro|rates|fx|market|portfolio|quant\w*|desk|fixed\ income|commodit\w+|multi[- ]asset|research|economic)\s+strategist|index\s+(research|analyst)|fixed\ income|special\ situations|distressed
      |business\ valuation|commercial\ due\ diligence|strategy\ (and|&)\ transactions|\bsat\b|pitch\ ?books?|esg\s+(analyst|research|associate)|sustainab\w+\s+(research|invest\w+)

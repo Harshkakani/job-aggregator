@@ -40,6 +40,7 @@ SAMPLES = {
     "successfactors": ("https://southasiacareers.deloitte.com/", "IN"),
     "avature": ("https://bloomberg.avature.net/careers", "GL"),
     "phenom": ("https://careers.allianz.com/global/en", "GL"),
+    "radancy": ("https://careers.alterdomus.com/en", "GL"),
     "jobvite": ("https://jobs.jobvite.com/nutanix", "GL"),
     "jazzhr": ("https://antler.applytojob.com/apply", "GL"),
     "kula": ("https://careers.kula.ai/stashaway", "GL"),
