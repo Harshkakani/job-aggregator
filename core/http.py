@@ -19,7 +19,7 @@ log = logging.getLogger("http")
 BOT_TOKEN = "FinanceJobsBot"
 USER_AGENT = f"{BOT_TOKEN}/1.0 (automated job-listing reader; max 1 request/second; respects robots.txt)"
 MIN_INTERVAL = 1.05
-MAX_CRAWL_DELAY = 10.0
+MAX_WAIT = 75.0   # give up instead of queueing longer than this for a slot (sites with very long Crawl-delay)
 
 _extract = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 
@@ -46,6 +46,10 @@ class HttpStatus(FetchError):
         self.status = status
 
 
+class CrawlDelay(FetchError):
+    kind = "crawl-delay not elapsed"
+
+
 class NetworkError(FetchError):
     kind = "network error"
 
@@ -68,7 +72,10 @@ class DomainLimiter:
         domain = registrable_domain(url)
         now = time.monotonic()
         slot = max(now, self._next.get(domain, 0.0))
-        self._next[domain] = slot + max(self.interval, self.delays.get(domain, 0.0))
+        delay = self.delays.get(domain, 0.0)
+        if delay > MAX_WAIT / 2 and slot - now > MAX_WAIT:
+            raise CrawlDelay(f"{domain} asks for {delay:.0f}s between requests")
+        self._next[domain] = slot + max(self.interval, delay)
         if slot > now:
             await asyncio.sleep(slot - now)
 
@@ -160,9 +167,7 @@ class Http:
                 delay = rules.crawl_delay(BOT_TOKEN) if rules else None
                 if delay:
                     domain = registrable_domain(url)
-                    self.limiter.delays[domain] = max(
-                        self.limiter.delays.get(domain, 0.0), min(float(delay), MAX_CRAWL_DELAY)
-                    )
+                    self.limiter.delays[domain] = max(self.limiter.delays.get(domain, 0.0), float(delay))
             return self._robots[origin]
 
     async def allowed(self, url: str) -> bool:

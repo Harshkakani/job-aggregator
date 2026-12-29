@@ -104,9 +104,11 @@ def new_row(rec: Record, now: datetime) -> list:
             source_cell(rec.sources), ", ".join(rec.ats), rec.apply_link, rec.job_id, "Open", to_serial(now), ""]
 
 
-def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: datetime, grace: timedelta = timedelta(hours=48)) -> Diff:
+def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: datetime,
+         grace: timedelta = timedelta(hours=48), alive: set[str] = frozenset()) -> Diff:
     """`checked` maps a source label to True (structured listing) or False (HTML scrape) for every source that was
     fetched completely in this run. Labels not present were not (fully) fetched, so their jobs are left alone.
+    `alive` holds url_keys known to be open although their details were not listed.
     A job missing from a structured source closes at once; from an HTML scrape only after `grace` without a sighting."""
     out = Diff()
     index = index_rows(rows)
@@ -132,6 +134,9 @@ def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: 
                 row.set(name, value)
     for row in rows:
         if row.number in seen or row["Status"] != "Open":
+            continue
+        if alive and any(url_key(url) in alive for _, url in row.sources):
+            row.set("Last seen", to_serial(now))
             continue
         labels = {label for label, _ in row.sources}
         if not labels or not labels.issubset(checked):

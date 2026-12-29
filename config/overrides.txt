@@ -1,0 +1,9 @@
+# Manual corrections applied on top of automatic detection: Name | ats | ats board URL | note
+# Use "-" as the ats to switch a company off; the note is the reason.
+# These pages link to portfolio companies' job boards, which were mistaken for the firm's own.
+All In Capital | generic | |
+3one4 Capital | generic | |
+MEVP | generic | |
+Bertelsmann India Investments | generic | |
+KKR | greenhouse | https://boards.greenhouse.io/kkr |
+Ascentium / Transparent Value | workday | https://guggenheiminvestment.wd5.myworkdayjobs.com/External | Guggenheim

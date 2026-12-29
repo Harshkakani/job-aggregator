@@ -27,6 +27,9 @@ def extract_experience(description: str) -> str:
             near = "experience" in window or "exp" in window
             if re.search(r"(history|founded|heritage|for over|years of age|years old|legacy|anniversary)", window) and "experience" not in text[m.end(): m.end() + 60].lower():
                 continue
+            first = re.match(r"\D*(\d+)", m.group(0))
+            if first and int(first.group(1)) > 20:
+                continue  # "more than 30 years of experience" describes the firm, not the candidate
             score = (0 if near else 1, rank, m.start())
             if near and (best is None or score < best[0]):
                 best = (score, " ".join(m.group(0).split()))

@@ -51,6 +51,8 @@ class FetchResult:
     adapter: str = ""
     tried: list[str] = field(default_factory=list)
     note: str = ""
+    needs_browser: str = ""  # page to open in the headless browser when plain HTTP found nothing
+    alive: list[str] = field(default_factory=list)  # URLs known to be open even if not listed in `jobs`
 
     @property
     def raw(self) -> int:

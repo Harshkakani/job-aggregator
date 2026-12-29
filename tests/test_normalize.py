@@ -7,10 +7,10 @@ from normalize import categorise, company_key, extract_experience, is_relevant, 
 KEEP = ["Equity Research Associate", "Research Analyst - BFSI", "Associate, Investment Banking", "Valuation Analyst", "M&A Analyst", "Financial Due Diligence - Manager",
         "Private Equity Associate", "Investment Analyst", "Portfolio Analyst", "Credit Research Analyst", "Fund Analyst", "Family Office - Investment Manager",
         "ECM Vice President", "DCM Associate", "Transaction Advisory Services - Senior", "Deal Advisory Consultant", "Venture Capital Intern", "Corporate Finance Advisory Manager",
-        "Investment Associate", "Business Valuations - Assistant Manager", "Deals - M&A Tax Associate", "Quantitative Research Analyst", "Credit Analyst", "Vice President - Investments", "Equity Research Associate - Technology", "Research Analyst - IT Services", "Equity Research Analyst (Medical Devices)"]
+        "Investment Associate", "Business Valuations - Assistant Manager", "Deals - M&A Tax Associate", "Quantitative Research Analyst", "Credit Analyst", "Vice President - Investments", "Equity Research Associate - Technology", "Research Analyst - IT Services", "Macro Strategist", "Investment Strategist", "Equity Research Analyst (Medical Devices)"]
 DROP = ["Software Engineer, Investment Banking", "Relationship Manager", "Equity Sales Manager", "HR Associate", "Operations Analyst - Investment Banking", "Statutory Audit Associate",
         "Direct Tax Manager", "Accounts Payable Analyst", "Customer Service Executive", "Data Scientist", "Market Research Analyst", "Clinical Research Associate", "Java Developer",
-        "Equity Dealer", "Fund Accountant", "Talent Acquisition Analyst", "Research Engineer", "Marketing Manager", "Land Acquisition Manager", "Sales Trader", "Branch Manager"]
+        "Equity Dealer", "Fund Accountant", "Talent Acquisition Analyst", "Research Engineer", "Marketing Manager", "Land Acquisition Manager", "Sales Trader", "Branch Manager", "Deployment Strategist", "Creative Strategist", "AI Research Intern", "Dark Web Researcher"]
 
 
 @pytest.mark.parametrize("title", KEEP)

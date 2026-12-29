@@ -29,6 +29,7 @@ class Browser:
         self.sem = asyncio.Semaphore(concurrency)
         self._pw = self._browser = None
         self._lock = asyncio.Lock()
+        self._scripts: dict[str, tuple[int, dict, bytes]] = {}  # shared libraries, so each is downloaded once per run
 
     async def _start(self):
         async with self._lock:
@@ -61,8 +62,18 @@ class Browser:
                         return await rt.abort()
                     if not await self.http.allowed(req.url):
                         return await rt.abort()
+                    if req.resource_type == "script" and req.url in self._scripts:
+                        status, headers, body = self._scripts[req.url]
+                        return await rt.fulfill(status=status, headers=headers, body=body)
                     await self.http.limiter.wait(req.url)
                     self.http.requests += 1
+                    if req.resource_type == "script" and req.method == "GET":
+                        got = await rt.fetch(timeout=20000)
+                        body = await got.body()
+                        keep = {k: v for k, v in got.headers.items() if k not in ("content-encoding", "content-length", "transfer-encoding")}
+                        if got.ok and len(body) < 3_000_000 and len(self._scripts) < 600:
+                            self._scripts[req.url] = (got.status, keep, body)
+                        return await rt.fulfill(status=got.status, headers=keep, body=body)
                     await rt.continue_()
                 except Exception:  # page closed while waiting for its slot
                     try:

@@ -22,3 +22,7 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 - **Values are written to the Sheet as RAW**, so text scraped from a website can never run as a formula. Dates are written as real date values.
 - **Closing jobs**: a job closes at once when it leaves a structured source (JSON feed) that was read completely. For scraped HTML pages it closes after 48 hours without a sighting, because a page redesign looks the same as a removed job. Nothing closes when a source failed or was only partly read.
 - **Today tab has no My status/Notes columns**, because it is rebuilt every run and anything typed there would be lost. Use All Jobs for those.
+
+## Corrections worth knowing
+- **CFA Institute crawl delay.** Its robots.txt asks for one request per hour. While exploring, my client capped crawl delays at 10 seconds, so I sent that site about eight requests in a few minutes before I noticed. The cap is gone: crawl delays are now honoured in full, and this source is read with one request per run, at least an hour apart. It covers only the first page of its India search.
+- **venturecapitalcareers.com** serves a bot challenge on its India page and disallows `?page=` in robots.txt. Only its open listing page (about 20 jobs, mostly US) is read.

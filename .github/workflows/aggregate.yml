@@ -1,0 +1,45 @@
+name: Aggregate jobs
+
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Read every board completely (slower)"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [run-aggregator]          # sent hourly by cron-job.org (main trigger)
+  schedule:
+    - cron: "17 */6 * * *"           # backup in case cron-job.org stops
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aggregate-jobs              # never two runs at once
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - run: python -m playwright install --with-deps --only-shell chromium
+      - name: Fetch jobs and update the Google Sheet
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          RUN_TRIGGER: ${{ github.event_name }}
+          PYTHONUNBUFFERED: "1"
+        run: python main.py ${{ inputs.full && '--full' || '' }}

@@ -24,8 +24,8 @@ INCLUDE = re.compile(r"""
      |portfolio\s+(manager|management|construction|strategist|monitoring|advis\w+|specialist|risk|analytics|counsell?or|associate|review)|asset\ (management|allocation)|fund\s+(manager|management|analyst|research|selection|raising|analysis)|fundraising
      |family\ office|wealth\ (research|advisory|management\ analyst)|alternative\ investments?|hedge\ funds?|pms\b|aif\b
      |credit\s+(research|analyst|analysis|rating|ratings|risk|associate|officer|underwrit\w+|strateg\w+|investments?|portfolio)|ratings?\s+(analyst|associate)|structured\ finance|project\ finance
-     |financial\s+(analyst|model\w*|analysis)|(merchant|corporate|wholesale)\s+bank(ing|er)|equity\s+(strategist|analyst|strategy|derivatives|capital)|equities\b|economist|strategist
-     |quant(itative)?\s+(research\w*|analyst|strategist|trader|modell?er)|index\s+(research|analyst)|fixed\ income|special\ situations|distressed
+     |financial\s+(analyst|model\w*|analysis)|(merchant|corporate|wholesale)\s+bank(ing|er)|equity\s+(strategist|analyst|strategy|derivatives|capital)|equities\b|economist
+     |quant(itative)?\s+(research\w*|analyst|strategist|trader|modell?er)|(investment|equity|credit|macro|rates|fx|market|portfolio|quant\w*|desk|fixed\ income|commodit\w+|multi[- ]asset|research|economic)\s+strategist|index\s+(research|analyst)|fixed\ income|special\ situations|distressed
      |business\ valuation|commercial\ due\ diligence|strategy\ (and|&)\ transactions|\bsat\b|pitch\ ?books?|esg\s+(analyst|research|associate)|sustainab\w+\s+(research|invest\w+)
     )
 """, re.I | re.X)
@@ -48,8 +48,10 @@ EXCLUDE = re.compile(r"""
      |accounts?\s+(payable|receivable|executive|assistant|manager|officer)|accountant|accounting|bookkeep\w+|general\ ledger|controllership|financial\ control\w*|financial\ report\w+
      |internal\ audit\w*|statutory\ audit\w*|external\ audit\w*|audit(or|ing)?|assurance|tax(ation)?|gst|transfer\ pricing|company\ secretar\w+|paralegal|legal\ counsel|litigation
      |marketing|brand|graphic|content\ writer|copywriter|social\ media|seo|public\ relations|communications|event(s)?\ (manager|coordinator)|video|photograph\w*
+     |(ai|ml|nlp|llm|security|threat|vulnerability|dark\ web|web|legal|product|design|people|policy|applied|academic|patent|talent|cancer|drug|health\w*)\ research\w*
      |market\ research|user\ research\w*|ux\ research\w*|clinical|medical|pharma\w*|laborator\w+|biolog\w+|chemis\w+|nurse|physician|r\s?&\s?d|scientist|postdoc\w*|consumer\ (insights|research)
      |admin(istrat\w+)?|executive\ assistant|personal\ assistant|secretary|office\ (manager|assistant|boy)|facilit(y|ies)|housekeep\w*|driver|security\ guard|procurement|supply\ chain|warehouse|logistics
+     |recover(y|ies)|it\ asset|tech\ analyst|production\ management|credit\ (support|documentation|control|bureau|card|cards|officer|admin\w*|operations|processing|manager\ -\ (retail|housing))|cards?\ portfolio
      |collections?|claims|actuar\w+|underwriter|insurance|mortgage|home\ loans?|personal\ loans?|gold\ loan|vehicle\ loans?|sme\ loans|branch\s+(manager|head|operations)|call(er|ing)
      |product\s+(owner|manager|designer|management|marketing)|project\s+(coordinator|manager)|program(me)?\s+manager|business\ analyst|data\ entry|data\ analyst|power\ bi|trainer|teacher|tutor|faculty|instructor
      |merchandis\w+|store\ manager|property\ manager|land\ acquisition|customer\ acquisition|user\ acquisition|merchant\ acquisition|client\ acquisition|lease|leasing|construction|merger\ of\ data
@@ -66,7 +68,7 @@ STRONG = re.compile(r"""
 HARD = re.compile(r"""
     \b(software\ (engineer\w*|develop\w*|test\w*)|developer|programmer|full[- ]?stack|front[- ]?end|back[- ]?end|dev\s?ops|sre|engineer(ing)?|architect|scrum|cyber\w*|data\ scien\w+|application\ support|production\ support
       |technology\ (lead|manager|audit|risk|operations|support)|tech\ lead|human\ resources?|\bhr\b|recruit(er|ing|ment)|talent\ acquisition|sales|telecall\w*|dealer|relationship\ manager|operations?|\bops\b|middle\ office|back\ office
-      |settlements?|reconciliation\w*|kyc|aml|onboarding|customer|client\ servic\w+|account(ant|ing)|audit(or|ing)?|market\ research|user\ research\w*|clinical|marketing|executive\ assistant
+      |settlements?|reconciliation\w*|kyc|aml|onboarding|customer|client\ servic\w+|account(ant|ing)|audit(or|ing)?|market\ research|(user|ai|ml|llm|security|threat|vulnerability|dark\ web)\ research\w*|clinical|marketing|executive\ assistant
       |administrative|secretary|product\ (owner|manager|management)|project\ manager|program(me)?\ manager|business\ analyst|legal|counsel|paralegal|compliance|payroll|scientist|quality\ assurance|trade\ support|teller)\b
 """, re.I | re.X)
 HARD_CASED = re.compile(r"\bIT (support|audit|manager|risk|project|analyst)\b")
