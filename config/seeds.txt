@@ -1,0 +1,571 @@
+# Company seeds: Name | careers page or homepage | region (IN = India based, GL = global firm, needs location filtering)
+# "tools/detect_all.py" turns this into config/companies.csv.
+[Domestic brokers & institutional equities]
+Motilal Oswal | https://www.motilaloswal.com/careers | IN
+Kotak Securities | https://www.kotaksecurities.com/ | IN
+Kotak Mahindra Bank | https://www.kotak.com/en/careers.html | IN
+ICICI Securities | https://www.icicisecurities.com/ | IN
+HDFC Securities | https://www.hdfcsec.com/ | IN
+Axis Securities | https://simplehai.axisdirect.in/ | IN
+Axis Bank | https://www.axisbank.com/careers | IN
+IIFL Securities | https://www.iiflsecurities.com/ | IN
+IIFL Capital | https://www.iiflcapital.com/ | IN
+Nuvama Wealth | https://www.nuvama.com/careers | IN
+Edelweiss Financial Services | https://www.edelweissfin.com/careers | IN
+JM Financial | https://www.jmfl.com/careers | IN
+Emkay Global | https://www.emkayglobal.com/ | IN
+Prabhudas Lilladher | https://www.plindia.com/ | IN
+Anand Rathi | https://www.rathi.com/ | IN
+Anand Rathi Wealth | https://www.anandrathiwealth.in/ | IN
+Geojit | https://www.geojit.com/careers | IN
+Sharekhan (Mirae Asset) | https://www.sharekhan.com/careers | IN
+Angel One | https://www.angelone.in/careers | IN
+Groww | https://groww.in/careers | IN
+Zerodha | https://zerodha.com/careers/ | IN
+Upstox | https://upstox.com/careers/ | IN
+Dhan | https://dhan.co/careers/ | IN
+5paisa | https://www.5paisa.com/careers | IN
+Choice Equity Broking | https://choiceindia.com/career | IN
+SMC Global | https://www.smcindiaonline.com/ | IN
+Religare Broking | https://www.religareonline.com/ | IN
+Ventura Securities | https://www.venturasecurities.com/ | IN
+Nirmal Bang | https://www.nirmalbang.com/ | IN
+Systematix Group | https://www.systematixgroup.in/ | IN
+Elara Capital | https://www.elaracapital.com/careers | IN
+Ambit | https://www.ambit.co/careers | IN
+Avendus | https://www.avendus.com/india/careers | IN
+Equirus | https://www.equirus.com/careers | IN
+Antique Stock Broking | https://www.antiquelimited.com/ | IN
+Batlivala & Karani Securities | https://www.bksec.com/ | IN
+B&K Securities | https://www.bkmutual.com/ | IN
+Dolat Capital | https://www.dolatcapital.com/ | IN
+InCred Equities | https://www.incredequities.com/ | IN
+InCred | https://www.incred.com/careers/ | IN
+Centrum | https://www.centrum.co.in/careers | IN
+YES Securities | https://www.yesinvest.in/ | IN
+SBI Securities | https://www.sbisecurities.in/careers | IN
+Ashika Group | https://www.ashikagroup.com/ | IN
+Arihant Capital | https://www.arihantcapital.com/careers | IN
+Asit C Mehta | https://www.investmentz.com/ | IN
+Sushil Finance | https://www.sushilfinance.com/ | IN
+KRChoksey | https://www.krchoksey.com/ | IN
+LKP Securities | https://www.lkpsec.com/ | IN
+Mirae Asset Capital Markets | https://www.mstock.com/ | IN
+Monarch Networth Capital | https://www.mnclgroup.com/ | IN
+Keynote Financial | https://www.keynoteindia.net/ | IN
+PhillipCapital India | https://www.phillipcapital.in/ | IN
+Way2Wealth | https://www.way2wealth.com/ | IN
+Investec India | https://www.investec.com/en_in/welcome-to-investec/careers.html | GL
+CLSA | https://www.clsa.com/careers/ | GL
+Jefferies | https://www.jefferies.com/careers/ | GL
+Macquarie | https://www.careers.macquarie.com/ | GL
+Share India | https://www.shareindia.com/careers | IN
+Alice Blue | https://aliceblueonline.com/careers/ | IN
+Fyers | https://fyers.in/careers/ | IN
+Samco Securities | https://www.samco.in/careers | IN
+Finvasia | https://finvasia.com/careers | IN
+INDmoney | https://www.indmoney.com/careers | IN
+smallcase | https://www.smallcase.com/careers/ | IN
+Wright Research | https://www.wrightresearch.in/ | IN
+Tickertape | https://www.tickertape.in/ | IN
+Trendlyne | https://trendlyne.com/careers/ | IN
+Univest | https://univest.in/careers | IN
+StockGro | https://www.stockgro.club/ | IN
+Graviton Research Capital | https://www.gravitontrading.com/careers.html | IN
+Tower Research Capital | https://www.tower-research.com/open-positions | GL
+Quadeye | https://www.quadeye.com/careers/ | IN
+AlphaGrep | https://www.alpha-grep.com/career/ | IN
+NK Securities Research | https://www.nksecurities.com/careers | IN
+Dolat Capital Market (HFT) | https://dolatcapital.com/careers | IN
+iRage | https://www.irage.in/careers | IN
+Estee Advisors | https://www.esteeadvisors.com/careers | IN
+WorldQuant | https://www.worldquant.com/career-listing/ | GL
+[AMCs, PMS & family offices]
+SBI Funds Management | https://www.sbimf.com/careers | IN
+HDFC AMC | https://www.hdfcfund.com/about-us/careers | IN
+ICICI Prudential AMC | https://www.icicipruamc.com/ | IN
+Nippon India Mutual Fund | https://mf.nipponindiaim.com/about-us/careers | IN
+Aditya Birla Sun Life AMC | https://mutualfund.adityabirlacapital.com/ | IN
+Aditya Birla Group | https://careers.adityabirla.com/ | IN
+Axis Mutual Fund | https://www.axismf.com/careers | IN
+UTI AMC | https://www.utimf.com/about/careers | IN
+DSP Mutual Fund | https://www.dspim.com/careers | IN
+Mirae Asset Mutual Fund | https://www.miraeassetmf.co.in/careers | IN
+Tata Asset Management | https://www.tatamutualfund.com/ | IN
+Tata Capital | https://www.tatacapital.com/careers.html | IN
+Franklin Templeton | https://www.franklintempleton.com/careers | GL
+Invesco | https://careers.invesco.com/ | GL
+PGIM India | https://www.pgimindia.com/careers | IN
+Edelweiss Mutual Fund | https://www.edelweissmf.com/careers | IN
+Motilal Oswal AMC | https://www.motilaloswalmf.com/careers | IN
+Canara Robeco | https://www.canararobeco.com/careers | IN
+Sundaram Mutual | https://www.sundarammutual.com/careers | IN
+Quantum AMC | https://www.quantumamc.com/careers | IN
+PPFAS | https://amc.ppfas.com/careers/ | IN
+WhiteOak Capital | https://www.whiteoakamc.com/careers | IN
+Bandhan Mutual Fund | https://bandhanmutual.com/careers | IN
+Baroda BNP Paribas MF | https://www.barodabnpparibasmf.in/ | IN
+HSBC Mutual Fund | https://www.assetmanagement.hsbc.co.in/ | GL
+Mahindra Manulife | https://www.mahindramanulife.com/careers | IN
+LIC Mutual Fund | https://www.licmf.com/careers | IN
+Union Mutual Fund | https://www.unionmf.com/ | IN
+ITI Mutual Fund | https://www.itiamc.com/ | IN
+Helios India | https://www.heliosmf.in/ | IN
+Bajaj Finserv AMC | https://www.bajajamc.com/careers | IN
+Bajaj Finserv | https://www.bajajfinserv.in/careers | IN
+Quant Mutual Fund | https://quantmutual.com/ | IN
+360 ONE | https://www.360.one/careers | IN
+Marcellus | https://marcellus.in/careers/ | IN
+ASK Investment Managers | https://www.askfinancials.com/careers | IN
+Alchemy Capital | https://www.alchemycapital.com/ | IN
+Enam Asset Management | https://www.enam.com/ | IN
+Abakkus | https://abakkusinvest.com/careers/ | IN
+Carnelian | https://www.carneliancapital.co.in/careers | IN
+Renaissance Investment Managers | https://www.renaissanceinvestment.com/ | IN
+Unifi Capital | https://www.unificap.com/careers | IN
+ValueQuest | https://www.valuequest.in/careers | IN
+Buoyant Capital | https://www.buoyantcap.com/ | IN
+Stallion Asset | https://www.stallionasset.com/ | IN
+SageOne | https://www.sageoneinvestments.com/ | IN
+Negen Capital | https://negencapital.com/ | IN
+Solidarity Investment Managers | https://www.solidarity.in/ | IN
+Girik Capital | https://www.girikcapital.com/ | IN
+MoneyLife / Old Bridge Capital | https://www.oldbridgecapital.com/ | IN
+Capitalmind | https://capitalmind.in/careers | IN
+Purnartha | https://www.purnartha.com/careers | IN
+Itus Capital | https://ituscapital.com/careers | IN
+Valentis Advisors | https://www.valentisadvisors.com/ | IN
+Julius Baer India | https://www.juliusbaer.com/en/careers/ | GL
+Waterfield Advisors | https://www.waterfieldadvisors.com/careers | IN
+Client Associates | https://www.clientassociates.com/careers | IN
+Sanctum Wealth | https://www.sanctumwealth.com/careers | IN
+Entrust Family Office | https://www.entrustfamilyoffice.com/careers | IN
+Dezerv | https://www.dezerv.in/careers | IN
+Centricity | https://www.centricity.co.in/careers | IN
+Scripbox | https://scripbox.com/careers | IN
+Catamaran Ventures | https://www.catamaran.in/ | IN
+Premji Invest | https://www.premjiinvest.com/careers | IN
+Ohana / Unilazer Ventures | https://www.unilazer.com/ | IN
+RNT Associates | https://www.rnt.capital/ | IN
+Burman Family Office | https://www.burmanfamilyholdings.com/ | IN
+Sharrp Ventures | https://www.sharrpventures.com/ | IN
+DSP Family Office | https://www.dspgroup.in/ | IN
+Piramal | https://www.piramal.com/careers/ | IN
+Piramal Finance | https://www.piramalfinance.com/careers | IN
+[Global bank & asset manager centres]
+JPMorgan Chase | https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs | GL
+Morgan Stanley | https://morganstanley.eightfold.ai/careers | GL
+Goldman Sachs | https://higher.gs.com/results | GL
+Citi | https://citi.wd5.myworkdayjobs.com/2 | GL
+Bank of America | https://careers.bankofamerica.com/en-us/job-search/india | GL
+HSBC | https://www.hsbc.com/careers | GL
+Barclays | https://search.jobs.barclays/search-jobs/India | GL
+Deutsche Bank | https://db.wd3.myworkdayjobs.com/DBWebsite | GL
+UBS | https://www.ubs.com/global/en/careers.html | GL
+Nomura | https://www.nomura.com/careers/ | GL
+BNP Paribas | https://group.bnpparibas/en/careers/all-job-offers/india | GL
+Societe Generale | https://careers.societegenerale.com/en/search | GL
+Credit Agricole CIB | https://jobs.ca-cib.com/ | GL
+Standard Chartered | https://jobs.standardchartered.com/search/ | GL
+Wells Fargo | https://www.wellsfargojobs.com/en/jobs/?country=India | GL
+Northern Trust | https://ntrs.wd1.myworkdayjobs.com/northerntrust | GL
+State Street | https://careers.statestreet.com/global/en/search-results | GL
+BNY | https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs | GL
+BlackRock | https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional | GL
+Fidelity International | https://fil.wd3.myworkdayjobs.com/001 | GL
+Fidelity Investments | https://wd1.myworkdaysite.com/recruiting/fmr/FidelityCareers | GL
+MUFG | https://careers.mufgamericas.com/ | GL
+Mizuho | https://www.mizuhogroup.com/careers | GL
+SMBC | https://www.smbcgroup.com/careers | GL
+ANZ | https://careers.anz.com/ | GL
+DBS | https://www.dbs.com/careers/ | GL
+RBC | https://jobs.rbc.com/ca/en/search-results | GL
+RBS / NatWest | https://jobs.natwestgroup.com/search/jobs/in/country/india | GL
+Lloyds Technology Centre | https://www.lloydsbankinggroup.com/careers.html | GL
+Natixis | https://recrutement.natixis.com/ | GL
+Rabobank | https://rabobank.jobs/en/ | GL
+Santander | https://santander.wd3.myworkdayjobs.com/SantanderCareers | GL
+Allianz Global Investors | https://careers.allianz.com/ | GL
+AllianceBernstein | https://abglobal.wd1.myworkdayjobs.com/alliancebernsteincareers | GL
+Schroders | https://www.schroders.com/en/global/individual/careers/ | GL
+Janus Henderson | https://career-janushenderson.icims.com/jobs/search | GL
+T. Rowe Price | https://troweprice.wd5.myworkdayjobs.com/TRowePrice | GL
+Vanguard | https://www.vanguardjobs.com/ | GL
+PIMCO | https://pimco.wd1.myworkdayjobs.com/pimco-careers | GL
+Neuberger Berman | https://www.nb.com/en/global/careers | GL
+Ameriprise | https://ameriprise.wd5.myworkdayjobs.com/Ameriprise | GL
+Principal Global | https://careers.principal.com/ | GL
+Voya India | https://www.voyaindia.com/ | GL
+D. E. Shaw India | https://www.deshawindia.com/careers | IN
+Arcesium | https://www.arcesium.com/careers | GL
+Millennium | https://mlp.eightfold.ai/careers | GL
+Citadel | https://www.citadel.com/careers/open-opportunities/ | GL
+Point72 | https://careers.point72.com/ | GL
+Man Group | https://www.man.com/careers | GL
+Bridgewater | https://www.bridgewater.com/careers | GL
+AQR | https://careers.aqr.com/jobs | GL
+Two Sigma | https://careers.twosigma.com/ | GL
+Squarepoint Capital | https://www.squarepoint-capital.com/open-opportunities | GL
+Balyasny | https://www.bamfunds.com/careers | GL
+ExodusPoint | https://www.exoduspoint.com/careers | GL
+Schonfeld | https://www.schonfeld.com/careers | GL
+[Research KPOs, ratings & data]
+CRISIL | https://www.crisil.com/en/home/careers.html | IN
+ICRA | https://www.icra.in/ | IN
+ICRA Analytics | https://www.icraanalytics.com/ | IN
+CARE Ratings | https://www.careratings.com/careers | IN
+India Ratings | https://www.indiaratings.co.in/ | IN
+Acuite Ratings | https://www.acuite.in/careers.htm | IN
+Brickwork Ratings | https://www.brickworkratings.com/ | IN
+Infomerics | https://www.infomerics.com/ | IN
+S&P Global | https://careers.spglobal.com/jobs | GL
+Moody's | https://careers.moodys.com/ | GL
+Fitch Group | https://careers.fitch.group/ | GL
+MSCI | https://careers.msci.com/ | GL
+Morningstar | https://careers.morningstar.com/ | GL
+PitchBook | https://pitchbook.com/careers | GL
+Morningstar Sustainalytics | https://www.sustainalytics.com/careers | GL
+FactSet | https://factset.wd108.myworkdayjobs.com/FactSetCareers | GL
+Bloomberg | https://bloomberg.avature.net/careers/SearchJobs | GL
+LSEG | https://lseg.wd3.myworkdayjobs.com/Careers | GL
+Acuity Knowledge Partners | https://www.acuitykp.com/careers/ | GL
+Evalueserve | https://www.evalueserve.com/careers/ | GL
+SG Analytics | https://www.sganalytics.com/careers/ | GL
+Aranca | https://www.aranca.com/careers | GL
+TresVista | https://www.tresvista.com/careers/ | IN
+WNS | https://www.wns.com/careers | GL
+Genpact | https://www.genpact.com/careers | GL
+eClerx | https://eclerx.com/careers/ | IN
+EXL | https://www.exlservice.com/careers | GL
+Tristone Strategic Partners | https://www.tristone-partners.com/ | IN
+Magnus Lakdawala | https://www.magnuscapital.com/ | IN
+Guidehouse India | https://guidehouse.wd1.myworkdayjobs.com/External | GL
+AlphaSense | https://www.alpha-sense.com/careers/ | GL
+Third Bridge | https://thirdbridge.com/en/careers | GL
+GLG | https://glginsights.com/careers/ | GL
+Guidepoint | https://www.guidepoint.com/careers/ | GL
+AlphaSights | https://www.alphasights.com/careers/ | GL
+Dialectica | https://www.dialectica.io/careers | GL
+Tegus | https://www.tegus.com/careers | GL
+Infollion | https://www.infollion.com/ | IN
+Preqin | https://www.preqin.com/careers | GL
+CB Insights | https://www.cbinsights.com/careers | GL
+Tracxn | https://tracxn.com/careers | IN
+VCCEdge / Mosaic Digital | https://www.vccedge.com/ | IN
+Venture Intelligence | https://www.ventureintelligence.com/ | IN
+PrivateCircle | https://privatecircle.co/careers | IN
+Entrackr | https://entrackr.com/ | IN
+CMIE | https://www.cmie.com/ | IN
+Netscribes | https://www.netscribes.com/careers/ | IN
+Mordor Intelligence | https://www.mordorintelligence.com/careers | IN
+GlobalData | https://www.globaldata.com/careers/ | GL
+Euromonitor | https://www.euromonitor.com/careers | GL
+Coalition Greenwich | https://www.greenwich.com/ | GL
+RocSearch | https://www.rocsearch.com/careers | IN
+Decimal Point Analytics | https://www.decimalpointanalytics.com/careers | IN
+Phronesis Partners | https://www.phronesis-partners.com/careers | IN
+Ascentium / Transparent Value | https://www.transparentvalue.com/ | IN
+Copal / Frost & Sullivan | https://www.frost.com/careers/ | GL
+SmartKarma | https://www.smartkarma.com/home/careers/ | GL
+ARC Ratings / Equentis | https://www.equentis.com/careers | IN
+Institutional Investor Advisory Services | https://www.iiasadvisory.com/ | IN
+InGovern | https://www.ingovern.com/ | IN
+SES Governance | https://www.sesgovernance.com/ | IN
+ISS STOXX | https://www.issgovernance.com/careers/ | GL
+Glass Lewis | https://www.glasslewis.com/careers/ | GL
+Clearwater Analytics | https://clearwateranalytics.com/careers/ | GL
+SS&C Technologies | https://wd1.myworkdaysite.com/recruiting/ssctech/SSCTechnologies | GL
+Apex Group | https://www.apexgroup.com/careers/ | GL
+Alter Domus | https://alterdomus.com/careers/ | GL
+IQ-EQ | https://iqeq.com/careers/ | GL
+Citco | https://citco.wd3.myworkdayjobs.com/Citco_Careers | GL
+Ocorian | https://www.ocorian.com/careers | GL
+Vistra | https://www.vistra.com/careers | GL
+JTC Group | https://www.jtcgroup.com/careers/ | GL
+[Big 4 & mid-tier advisory, valuation, restructuring]
+Deloitte India | https://southasiacareers.deloitte.com/ | IN
+Deloitte USI | https://usijobs.deloitte.com/ | IN
+EY | https://careers.ey.com/search/?locationsearch=India | GL
+KPMG India | https://kpmg.com/in/en/careers.html | IN
+KPMG Global Services | https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs | IN
+PwC | https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers | GL
+PwC Acceleration Centers | https://jobs-ta.pwc.com/ | IN
+Grant Thornton Bharat | https://www.grantthornton.in/careers/ | IN
+Grant Thornton INDUS | https://www.gtindus.com/ | IN
+BDO India | https://www.bdo.in/en-gb/careers | IN
+BDO RISE | https://www.bdorise.in/careers | IN
+RSM India | https://www.rsm.global/india/careers | IN
+RSM US (USI) | https://rsm.wd1.myworkdayjobs.com/RSMCareers | GL
+Nexdigm | https://www.nexdigm.com/careers/ | IN
+Mazars / Forvis Mazars India | https://www.forvismazars.com/in/en/careers | IN
+Dhruva Advisors | https://dhruvaadvisors.com/careers/ | IN
+Uniqus Consultech | https://uniqus.com/careers/ | GL
+Baker Tilly | https://www.bakertilly.com/careers | GL
+Crowe | https://www.crowe.com/careers | GL
+CohnReznick | https://www.cohnreznick.com/careers | GL
+Kroll | https://careers.kroll.com/ | GL
+Alvarez & Marsal | https://www.alvarezandmarsal.com/careers | GL
+FTI Consulting | https://fticonsulting.wd1.myworkdayjobs.com/fticonsulting | GL
+AlixPartners | https://www.alixpartners.com/careers/ | GL
+Houlihan Lokey | https://hl.wd1.myworkdayjobs.com/Campus | GL
+Stout | https://www.stout.com/en/careers | GL
+Ankura | https://ankura.com/careers | GL
+Teneo | https://www.teneo.com/careers/ | GL
+BRG | https://www.thinkbrg.com/careers/ | GL
+Accuracy | https://www.accuracy.com/careers | GL
+Interpath | https://www.interpath.com/careers | GL
+Duff & Phelps / Kroll India | https://www.kroll.com/en/careers | GL
+CBRE Valuation | https://careers.cbre.com/ | GL
+JLL | https://jll.wd1.myworkdayjobs.com/jllcareers | GL
+Cushman & Wakefield | https://cw.wd1.myworkdayjobs.com/External | GL
+Knight Frank India | https://www.knightfrank.co.in/careers | IN
+Colliers | https://colliers.wd3.myworkdayjobs.com/en-US/External | GL
+RBSA Advisors | https://rbsa.in/careers.html | IN
+Incwert | https://incwert.com/careers | IN
+Corporate Professionals | https://www.corporateprofessionals.com/careers/ | IN
+Sundae Capital | https://sundaecapital.com/ | IN
+ValAdvisor | https://www.valadvisor.com/ | IN
+SSPA & Co | https://www.sspa.in/ | IN
+Value Research | https://www.valueresearchonline.com/careers/ | IN
+3Cubed / Eton Solutions | https://eton-solutions.com/careers/ | GL
+Sapient Services | https://www.sapientservices.com/ | IN
+Resurgent India | https://www.resurgentindia.com/careers | IN
+BTG Advaya / BTG Advisory India | https://btg-advisory.com/careers | IN
+Transjovan Capital | https://www.transjovancapital.com/ | IN
+CNK & Associates | https://www.cnkindia.com/careers/ | IN
+Haribhakti | https://www.haribhaktigroup.com/ | IN
+SKP / Bansi Mehta Valuers | https://bansimehta.com/ | IN
+KNAV | https://us.knavcpa.com/careers/ | IN
+Protiviti India | https://www.protiviti.com/in-en/careers | IN
+L.E.K. Consulting | https://www.lek.com/join-lek | GL
+Praxis Global Alliance | https://www.praxisga.com/careers | IN
+Redseer | https://redseer.com/careers/ | IN
+Technopak | https://www.technopak.com/careers/ | IN
+Zinnov | https://zinnov.com/careers/ | IN
+[IB boutiques & mid-market banks]
+SBI Capital Markets | https://www.sbicaps.com/careers | IN
+Axis Capital | https://www.axiscapital.co.in/ | IN
+IDBI Capital | https://www.idbicapital.com/careers.aspx | IN
+Spark Capital | https://www.sparkcapital.in/careers | IN
+o3 Capital | https://www.o3capital.com/careers | IN
+MAPE Advisory | https://www.mapegroup.com/ | IN
+Veda Corporate Advisors | https://www.vedacorp.in/ | IN
+Singhi Advisors | https://www.singhi.com/careers | IN
+Rothschild & Co | https://www.rothschildandco.com/en/careers/ | GL
+Lazard | https://www.lazard.com/careers/ | GL
+Evercore | https://www.evercore.com/careers/ | GL
+Moelis | https://www.moelis.com/careers/ | GL
+PJT Partners | https://pjtpartners.com/careers | GL
+Perella Weinberg | https://pwpartners.com/careers/ | GL
+Lincoln International | https://www.lincolninternational.com/careers/ | GL
+Baird | https://www.rwbaird.com/careers/ | GL
+William Blair | https://www.williamblair.com/careers | GL
+Raymond James | https://raymondjames.wd1.myworkdayjobs.com/RaymondJamesCareers | GL
+Piper Sandler | https://www.pipersandler.com/careers | GL
+Stifel | https://www.stifel.com/careers | GL
+DC Advisory | https://www.dcadvisory.com/careers/ | GL
+Oaklins India | https://www.oaklins.com/careers/ | GL
+IMAP India | https://www.imap.com/en/careers | GL
+Clairfield | https://www.clairfield.com/careers/ | GL
+Alpen Capital | https://www.alpencapital.com/ | GL
+The RainMaker Group | https://www.rainmaker.co.in/careers | IN
+Unitus Capital | https://unituscapital.com/careers/ | IN
+Intellecap | https://www.intellecap.com/careers/ | IN
+Northern Arc | https://www.northernarc.com/careers | IN
+Vivriti Capital | https://www.vivriticapital.com/careers | IN
+IndigoEdge | https://indigoedge.com/careers/ | IN
+Pantomath | https://www.pantomathgroup.com/careers | IN
+Beeline Capital | https://www.beelinemb.com/ | IN
+Unistone Capital | https://www.unistonecapital.com/ | IN
+Hem Securities | https://www.hemsecurities.com/careers | IN
+Aryaman Financial | https://www.afsl.co.in/ | IN
+Saffron Capital Advisors | https://www.saffronadvisor.com/ | IN
+Khandwala Securities | https://www.kslindia.com/ | IN
+Valmiki Leela | https://www.vlcapital.in/ | IN
+Merisis Advisors | https://www.merisisadvisors.com/ | IN
+Candle Partners | https://www.candlepartners.in/ | IN
+Sumeru / Dexter Capital | https://www.dextercapital.in/ | IN
+Tikri / Wodehouse Capital | https://www.wodehousecapital.com/ | IN
+Viedoc / BDA Partners | https://www.bdapartners.com/careers/ | GL
+EY-Parthenon / Allegro Capital | https://www.allegroadvisors.in/ | IN
+LoEstro Advisors | https://www.loestro.com/careers | IN
+Steer Advisors | https://steeradvisors.com/ | IN
+Ladderup | https://www.ladderup.com/careers | IN
+Sunflower / Mavenark Advisors | https://www.mavenark.in/ | IN
+Khaitan & Co | https://www.khaitanco.com/careers | IN
+Arpwood Capital | https://www.arpwood.com/ | IN
+[PE funds active in India]
+Blackstone | https://blackstone.wd1.myworkdayjobs.com/Blackstone_Careers | GL
+KKR | https://www.kkr.com/careers | GL
+Carlyle | https://www.carlyle.com/careers | GL
+Warburg Pincus | https://warburgpincus.com/careers/ | GL
+General Atlantic | https://www.generalatlantic.com/careers/ | GL
+TPG | https://www.tpg.com/careers | GL
+Bain Capital | https://www.baincapital.com/careers | GL
+Advent International | https://www.adventinternational.com/careers/ | GL
+Apollo | https://www.apollo.com/careers | GL
+Ares | https://www.aresmgmt.com/careers | GL
+Brookfield | https://brookfield.wd5.myworkdayjobs.com/brookfield | GL
+Actis | https://www.act.is/careers/ | GL
+CVC | https://www.cvc.com/careers/ | GL
+EQT | https://eqtgroup.com/careers | GL
+Apax | https://www.apax.com/careers/ | GL
+Permira | https://www.permira.com/careers | GL
+Partners Group | https://www.partnersgroup.com/en/careers | GL
+Macquarie Asset Management | https://www.macquarie.com/au/en/careers.html | GL
+Oaktree | https://www.oaktreecapital.com/careers | GL
+Temasek | https://www.temasek.com.sg/en/careers | GL
+GIC | https://www.gic.com.sg/careers/ | GL
+CPP Investments | https://cppib.wd10.myworkdayjobs.com/cppinvestments | GL
+CDPQ | https://www.cdpq.com/en/careers | GL
+OTPP | https://otppb.wd3.myworkdayjobs.com/OntarioTeachers_Careers | GL
+ChrysCapital | https://www.chryscapital.com/careers | IN
+Kedaara Capital | https://www.kedaara.com/ | IN
+Multiples | https://www.multiplesequity.com/ | IN
+True North | https://www.truenorth.co.in/careers | IN
+Everstone | https://www.everstonecapital.com/ | IN
+Gaja Capital | https://gajacapital.com/careers | IN
+India Value / Samara Capital | https://www.samaracapital.com/ | IN
+CX Partners | https://www.cxpartners.in/ | IN
+ICICI Venture | https://www.iciciventure.com/careers | IN
+Motilal Oswal Alternates | https://www.motilaloswalalternates.com/careers | IN
+Tata Opportunities / Tata Growth | https://www.tatacapitalgrowthfund.com/ | IN
+A91 Partners | https://www.a91partners.com/careers | IN
+Westbridge Capital | https://www.westbridgecap.com/careers | IN
+Creador | https://www.creador.com/careers/ | GL
+Lighthouse Funds | https://www.lhfunds.com/ | IN
+Zephyr Peacock | https://www.zephyrpeacock.com/ | IN
+Faering Capital | https://www.faeringcapital.com/ | IN
+Sabre Partners | https://www.sabrepartners.com/ | IN
+Amicus Capital | https://www.amicuscap.in/ | IN
+BPEA Credit | https://www.bpeacredit.com/ | IN
+Kotak Alternate Assets | https://www.kotakalternateassets.com/careers | IN
+Nuvama Asset Management | https://www.nuvamaassetmanagement.com/ | IN
+EAAA (Edelweiss Alternatives) | https://www.eaaa.in/careers | IN
+Trifecta Capital | https://trifectacapital.in/careers | IN
+Alteria Capital | https://alteriacapital.com/careers/ | IN
+InnoVen Capital | https://www.innovencapital.com/careers | GL
+Stride Ventures | https://www.strideventures.in/careers | IN
+NIIF | https://www.niifindia.in/careers | IN
+Eversource Capital | https://www.eversourcecapital.com/careers | IN
+Quadria Capital | https://www.quadriacapital.com/careers/ | GL
+TVS Capital | https://www.tvscapital.in/careers | IN
+Aavishkaar Capital | https://www.aavishkaarcapital.in/careers/ | IN
+Omnivore | https://www.omnivore.vc/careers | IN
+British International Investment | https://www.bii.co.uk/en/careers/ | GL
+IFC / World Bank | https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup | GL
+ADIA | https://www.adia.ae/en/careers | GL
+[VC funds]
+Peak XV Partners | https://www.peakxv.com/careers | IN
+Accel India | https://www.accel.com/careers | GL
+Blume Ventures | https://blume.vc/careers | IN
+Elevation Capital | https://elevationcapital.com/careers | IN
+Nexus Venture Partners | https://nexusvp.com/careers | IN
+Matrix / Z47 | https://www.z47.com/careers | IN
+Lightspeed India | https://lsip.com/careers/ | GL
+Kalaari Capital | https://www.kalaari.com/careers/ | IN
+Chiratae Ventures | https://www.chiratae.com/careers/ | IN
+Stellaris Venture Partners | https://www.stellarisvp.com/careers/ | IN
+India Quotient | https://indiaquotient.in/ | IN
+Prime Venture Partners | https://primevp.in/careers/ | IN
+3one4 Capital | https://3one4capital.com/careers | IN
+Together Fund | https://www.together.fund/ | IN
+Fireside Ventures | https://www.firesideventures.com/careers | IN
+Orios Venture Partners | https://www.oriosvp.com/ | IN
+Venture Catalysts | https://venturecatalysts.in/careers | IN
+100X.VC | https://www.100x.vc/careers | IN
+Antler India | https://www.antler.co/careers | GL
+Surge / Better Capital | https://bettercapital.vc/ | IN
+Titan Capital | https://www.titancapital.vc/ | IN
+Beenext | https://www.beenext.com/ | GL
+Bertelsmann India Investments | https://www.bertelsmann-investments.com/ | GL
+Iron Pillar | https://www.ironpillarfund.com/ | IN
+IvyCap Ventures | https://www.ivycapventures.com/careers | IN
+Inflection Point Ventures | https://ipventures.in/careers/ | IN
+Unicorn India Ventures | https://unicornivc.com/ | IN
+Artha Group | https://artha.group/careers/ | IN
+pi Ventures | https://www.piventures.in/ | IN
+Speciale Invest | https://specialeinvest.com/careers/ | IN
+Arkam Ventures | https://arkam.vc/ | IN
+Athera Venture Partners | https://www.atheravp.com/ | IN
+Bessemer India | https://www.bvp.com/careers | GL
+General Catalyst India | https://www.generalcatalyst.com/careers | GL
+Jungle Ventures | https://www.jungle.vc/careers | GL
+Lumikai | https://www.lumikai.com/ | IN
+Info Edge Ventures | https://www.infoedgeventures.in/ | IN
+Info Edge | https://careers.infoedge.in/ | IN
+Kae Capital | https://kae-capital.com/careers | IN
+Endiya Partners | https://www.endiya.com/ | IN
+Ankur Capital | https://www.ankurcapital.com/ | IN
+WaterBridge Ventures | https://waterbridge.vc/ | IN
+Sixth Sense Ventures | https://www.sixthsenseventures.com/ | IN
+DSG Consumer Partners | https://www.dsgcp.com/ | GL
+RTP Global | https://rtp.vc/careers/ | GL
+Good Capital | https://goodcapital.vc/ | IN
+Eximius Ventures | https://eximiusvc.com/ | IN
+Capria Ventures | https://capria.vc/careers/ | GL
+8i Ventures | https://www.8ivc.in/ | IN
+Mela Ventures | https://www.melaventures.in/ | IN
+Mumbai Angels | https://www.mumbaiangels.com/careers | IN
+LetsVenture | https://letsventure.com/careers | IN
+Indian Angel Network | https://www.indianangelnetwork.com/careers | IN
+YourNest | https://yournest.in/ | IN
+BlackSoil | https://blacksoil.co.in/careers/ | IN
+Beams Fintech Fund | https://beamsfintech.com/ | IN
+Cactus Partners | https://www.cactuspartners.in/ | IN
+Celesta Capital | https://www.celesta.vc/careers | GL
+Theia Ventures | https://www.theiaventures.com/ | IN
+Avaana Capital | https://www.avaanacapital.com/ | IN
+Villgro | https://villgro.org/careers/ | IN
+SIDBI Venture Capital | https://www.sidbiventure.co.in/ | IN
+GVFL | https://www.gvfl.com/careers | IN
+CIIE.CO | https://www.ciie.co/careers | IN
+T-Hub | https://t-hub.co/careers/ | IN
+Rukam Capital | https://www.rukamcapital.com/ | IN
+Physis Capital | https://www.physiscapital.in/ | IN
+Caret Capital | https://caretcapital.in/ | IN
+All In Capital | https://allincapital.vc/ | IN
+Seafund | https://www.seafund.in/ | IN
+Equanimity Ventures | https://equanimityinvestments.com/ | IN
+[Gulf & Singapore]
+Mubadala | https://www.mubadala.com/en/careers | GL
+ADQ | https://www.adq.ae/careers/ | GL
+Investcorp | https://www.investcorp.com/careers/ | GL
+Emirates NBD | https://www.emiratesnbd.com/en/careers | GL
+First Abu Dhabi Bank | https://www.bankfab.com/en-ae/about-fab/careers | GL
+ADCB | https://www.adcb.com/en/about-us/careers/ | GL
+Mashreq | https://www.mashreq.com/en/uae/careers/ | GL
+EFG Hermes | https://efghldg.com/en/careers | GL
+Shuaa Capital | https://shuaa.com/careers/ | GL
+Arqaam Capital | https://www.arqaamcapital.com/careers | GL
+Al Ramz | https://www.alramz.ae/ | GL
+Lunate | https://www.lunate.com/careers | GL
+Gulf Capital | https://www.gulfcapital.com/careers | GL
+Waha Capital | https://www.wahacapital.ae/careers | GL
+Dubai Investments | https://www.dubaiinvestments.com/en/careers/ | GL
+Investment Corporation of Dubai | https://www.icd.gov.ae/careers/ | GL
+Century Financial | https://www.century.ae/en/careers/ | GL
+Sarwa | https://www.sarwa.co/careers | GL
+BECO Capital | https://becocapital.com/ | GL
+Shorooq Partners | https://shorooq.com/careers | GL
+Wamda Capital | https://www.wamda.com/ | GL
+MEVP | https://www.mevp.com/ | GL
+UOB | https://www.uobgroup.com/careers/index.page | GL
+OCBC | https://www.ocbc.com/group/careers/overview | GL
+Phillip Securities Singapore | https://www.phillip.com.sg/careers | GL
+CGS International | https://www.cgsi.com.sg/careers | GL
+Lion Global Investors | https://www.lionglobalinvestors.com/en/careers.html | GL
+Eastspring | https://www.eastspring.com/careers | GL
+Seatown | https://www.seatownholdings.com/ | GL
+Vertex Ventures | https://www.vertexventures.sg/careers | GL
+Golden Gate Ventures | https://goldengate.vc/ | GL
+Openspace Ventures | https://www.openspace.vc/careers | GL
+East Ventures | https://east.vc/careers | GL
+Endowus | https://endowus.com/careers | GL
+StashAway | https://www.stashaway.sg/careers | GL
+Syfe | https://www.syfe.com/careers | GL
+Funding Societies | https://fundingsocieties.com/careers | GL
+Aspire | https://aspireapp.com/careers | GL
+Airwallex | https://careers.airwallex.com/ | GL
+Dymon Asia | https://www.dymonasia.com/careers | GL
+Tikehau Capital | https://www.tikehaucapital.com/en/careers | GL
