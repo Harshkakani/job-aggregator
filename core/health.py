@@ -22,6 +22,8 @@ def company_rows(companies: list[Company], outcomes: list[Outcome], latest: dict
     for c in companies:
         old, o = latest.get(c.name, {}), done.get(c.name)
         active = str(old.get("Active (Y/N)", "")).strip().upper() or ("Y" if c.active else "N")
+        if c.ats == "gmail":
+            active = "Y" if c.active else "N"
         adapter, status = old.get("Adapter used", ""), old.get("Last status", "")
         found, raw, last_ok, best = old.get("Jobs found", ""), old.get("All postings seen", ""), old.get("Last OK (IST)", ""), old.get("Last non-zero count", "")
         if active == "N":

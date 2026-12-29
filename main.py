@@ -20,6 +20,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from adapters import Context
+from adapters.gmail_alerts import enabled as gmail_enabled
 from config import CLOSE_GRACE_HOURS, FETCH_BUDGET, load_boards, load_companies
 from core.browser import Browser
 from core.health import attention_rows, company_rows
@@ -53,9 +54,10 @@ def merge_sheet_companies(companies: list[Company], table: list[dict]) -> list[C
         active = str(row["Active (Y/N)"]).strip().upper() != "N"
         known = by_name.get(name.lower())
         if known:
-            known.active = known.active and active if known.origin == "config" and not known.active else active
+            if known.ats != "gmail":  # that one is switched by the GMAIL_ENABLED setting
+                known.active = known.active and active
         elif name and str(row["Careers URL"]).startswith("http"):
-            extra = Company(name, str(row["Category"]) or "Added by you", str(row["Careers URL"]), str(row["Detected ATS"]),
+            extra = Company(name, str(row["Category"]) or "Added by you", str(row["Careers URL"]), str(row["Detected ATS"]).replace("unknown", ""),
                             str(row["ATS board URL"]), "IN", active, origin="sheet")
             companies.append(extra)
             by_name[name.lower()] = extra
@@ -65,6 +67,9 @@ def merge_sheet_companies(companies: list[Company], table: list[dict]) -> list[C
 async def run(args) -> int:
     began, now = time.monotonic(), datetime.now(IST).replace(microsecond=0)
     companies = load_companies() + load_boards()
+    for c in companies:
+        if c.ats == "gmail":
+            c.active, c.note = gmail_enabled(), "off until the README's Gmail steps are done"
     store, rows, table, old_attention = None, [], [], []
     if not args.dry_run:
         from sheets import SheetStore

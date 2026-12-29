@@ -7,3 +7,7 @@ __pycache__/
 .cache/
 out/
 *.log
+
+# Gmail consent files
+client_secret*.json
+gmail_oauth.json

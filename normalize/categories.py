@@ -7,7 +7,7 @@ RULES = [
     ("Equity Research", r"equity research|equities research|investment research|sell[- ]?side|buy[- ]?side|research (analyst|associate|intern|head|lead|manager)|sector (analyst|research)|thematic research|company research|^research\b|research$"),
     ("PE", r"private equity|\bpe\b|buy-?out|growth equity|private (credit|debt|markets?|capital)|fund of funds|secondaries"),
     ("VC", r"venture|\bvc\b|start-?up invest|entrepreneur in residence"),
-    ("Valuation & Advisory", r"valuation|valuer|transaction (advisory|services|support|diligence)|transactions|deals?\b|due diligence|\bfdd\b|restructuring|turnaround|insolvency|corporate finance|advisory|fairness"),
+    ("Valuation & Advisory", r"valuation|valuer|transaction (advisory|services(?!.*(bank|implementation))|support|diligence)|transactions|deals?\b|diligence|\bfdd\b|\btcf\b|restructuring|turnaround|insolvency|corporate finance|advisory|fairness"),
     ("IB", r"investment bank|\bibd?\b|i-?banking|m\s?&\s?a\b|merger|acquisitions|capital markets?|\becm\b|\bdcm\b|leveraged finance|lev\s?fin|coverage|syndicat|merchant bank"),
 ]
 _RULES = [(name, re.compile(rx, re.I)) for name, rx in RULES]

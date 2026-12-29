@@ -10,7 +10,7 @@ on:
   repository_dispatch:
     types: [run-aggregator]          # sent hourly by cron-job.org (main trigger)
   schedule:
-    - cron: "17 */6 * * *"           # backup in case cron-job.org stops
+    - cron: "50 */6 * * *"           # backup in case cron-job.org stops
 
 permissions:
   contents: read
@@ -40,6 +40,8 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GMAIL_ENABLED: ${{ vars.GMAIL_ENABLED }}          # off unless you set it to true (see README)
+          GMAIL_OAUTH_JSON: ${{ secrets.GMAIL_OAUTH_JSON }}
           RUN_TRIGGER: ${{ github.event_name }}
           PYTHONUNBUFFERED: "1"
         run: python main.py ${{ inputs.full && '--full' || '' }}
