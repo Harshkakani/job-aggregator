@@ -70,3 +70,8 @@ def test_category():
     assert categorise("Analyst", "VC funds") == "VC"
     assert categorise("Private Equity Associate") == "PE"
     assert categorise("Credit Research Analyst") == "Other finance"
+
+
+def test_country_codes():
+    assert locate("SG, 238891").country == "Singapore" and locate("Dubai, AE").country == "UAE" and locate("AE").country == "UAE"
+    assert not locate("Sioux Falls, SD, US").keep

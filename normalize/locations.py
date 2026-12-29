@@ -23,10 +23,10 @@ INDIA = {
 STATES = ("maharashtra|karnataka|tamil nadu|haryana|uttar pradesh|west bengal|gujarat|kerala|rajasthan|andhra pradesh|madhya pradesh"
           "|odisha|uttarakhand|jharkhand|chhattisgarh|assam|bihar")
 UAE = {"Dubai": "dubai|difc", "Abu Dhabi": "abu dhabi|adgm", "Sharjah": "sharjah"}
-_UAE_ANY = re.compile(r"\b(u\.?a\.?e\.?|united arab emirates)(?![a-z])", re.I)
+_UAE_ANY = re.compile(r"\b(u\.?a\.?e\.?|united arab emirates)(?![a-z])|^AE(?=\s*,|$)|,\s*AE$", re.I)
 _CITY = [(city, "India", re.compile(rf"\b({rx})\b", re.I)) for city, rx in INDIA.items()]
 _CITY += [(city, "UAE", re.compile(rf"\b({rx})\b", re.I)) for city, rx in UAE.items()]
-_CITY += [("Singapore", "Singapore", re.compile(r"\b(singapore|sgp)\b", re.I))]
+_CITY += [("Singapore", "Singapore", re.compile(r"\b(singapore|sgp)\b|^SG(?=\s*,|$)|,\s*SG$", re.I))]
 CITY_WORDS = {w for rx in list(INDIA.values()) + list(UAE.values()) for w in rx.split("|") if " " not in w} | {"mumbai"}
 
 _INDIA_ANY = re.compile(rf"\b(india|bharat|ind|{STATES}|pan[- ]india)\b|\b(MH|KA|HR|TN|DL|UP|TG|TS|GJ|WB|KL|RJ),\s*IN\b", re.I)
