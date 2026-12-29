@@ -67,6 +67,7 @@ class DomainLimiter:
         self.interval = interval
         self._next: dict[str, float] = {}
         self.delays: dict[str, float] = {}
+        self._slowed: dict[str, float] = {}
 
     async def wait(self, url: str) -> None:
         domain = registrable_domain(url)
@@ -78,6 +79,14 @@ class DomainLimiter:
         self._next[domain] = slot + max(self.interval, delay)
         if slot > now:
             await asyncio.sleep(slot - now)
+
+    def slow_down(self, url: str, pause: float) -> None:
+        """The site said "too many requests": everyone stops for the pause, then continues at half the speed."""
+        domain, now = registrable_domain(url), time.monotonic()
+        if now >= self._slowed.get(domain, 0.0):  # several replies to one burst count once
+            self.delays[domain] = min(max(self.interval, self.delays.get(domain, 0.0)) * 2, max(6.0, self.delays.get(domain, 0.0)))
+            self._slowed[domain] = now + pause
+        self._next[domain] = max(self._next.get(domain, 0.0), now + pause)
 
 
 CHALLENGE = re.compile(
@@ -209,7 +218,12 @@ class Http:
                         pause = float(resp.headers.get("retry-after", ""))
                     except ValueError:
                         pause = 3.0 * attempt
-                    await asyncio.sleep(min(pause, 20.0))
+                    if resp.status_code == 429 and pause > 90:
+                        raise Blocked(f"HTTP 429 (rate limited, asks to wait {pause:.0f}s) at {url}")
+                    if resp.status_code == 429:
+                        self.limiter.slow_down(url, min(max(pause, 10.0 * attempt), 60.0))
+                    else:
+                        await asyncio.sleep(min(pause, 20.0))
                     continue
                 if resp.status_code == 429:
                     raise Blocked(f"HTTP 429 (rate limited) at {url}")
