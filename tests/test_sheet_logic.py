@@ -100,3 +100,15 @@ def test_updates_follow_a_user_sort_and_never_touch_user_columns():
     rows[0].changed |= {14, 15}  # even if something marked the user's columns, they must not be written
     store.write_job_changes(rows)
     assert [w["range"] for w in sheet.writes] == ["L3:L3"]
+
+
+def test_unseen_for_two_weeks_closes_even_without_a_complete_read():
+    rows = rows_from(diff([], merge_jobs([job()]), {}, NOW))
+    assert diff(rows, [], {}, NOW + timedelta(days=15)).closed
+
+
+def test_reopened_job_gets_its_new_link():
+    rows = rows_from(diff([], merge_jobs([job()]), {}, NOW))
+    diff(rows, [], {"Acme Capital": True}, NOW)
+    diff(rows, merge_jobs([job(ident="77")]), {"Acme Capital": True}, NOW + timedelta(days=1))
+    assert rows[0]["Status"] == "Open" and rows[0]["Apply link"].endswith("/77") and rows[0]["Job ID"].endswith(":1")

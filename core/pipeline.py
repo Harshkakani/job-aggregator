@@ -37,6 +37,7 @@ class Outcome:
     note: str = ""
     seconds: float = 0.0
     needs_browser: str = ""
+    ats_error: str = ""
 
     @property
     def label(self) -> str:
@@ -108,6 +109,8 @@ async def fetch_one(ctx: Context, company: Company) -> tuple[FetchResult, str]:
     result.tried = tried + result.tried
     if error is not None and not result.jobs and not result.needs_browser:
         raise SourceFailed(error, result.tried)
+    if error is not None:  # a fallback never proves that a job has gone
+        result.ats_error, result.complete = describe(error), False
     return result, "generic"
 
 
@@ -155,6 +158,7 @@ async def run_source(ctx: Context, company: Company, plan: Plan) -> Outcome:
         out.state, out.adapter, out.raw, out.complete, out.note = OK, result.adapter, result.raw, result.complete, result.note
         out.structured = REGISTRY[company.ats].structured if company.ats in REGISTRY and result.adapter == company.ats else result.adapter == "json-ld"
         out.alive, out.tried, out.needs_browser = result.alive, out.tried + result.tried, result.needs_browser
+        out.ats_error = result.ats_error
         out.relevant = select(company, result.jobs)
     except SourceFailed as exc:
         out.state, out.reason, out.tried = (SKIPPED if isinstance(exc.cause, CrawlDelay) else FAILED), str(exc), out.tried + exc.tried
@@ -181,6 +185,8 @@ async def run_browser(ctx: Context, out: Outcome) -> None:
         result = await asyncio.wait_for(REGISTRY["generic"].fetch_browser(ctx, page, out.needs_browser, out.tried), BROWSER_TIMEOUT)
         out.adapter, out.raw, out.tried, out.structured, out.note = result.adapter, result.raw, result.tried, False, result.note
         out.relevant = select(out.company, result.jobs)
+        if out.ats_error and not result.jobs:
+            out.state, out.reason = FAILED, out.ats_error
     except (asyncio.TimeoutError, FetchError) as exc:
         reason = describe(exc) if isinstance(exc, FetchError) else f"timed out after {BROWSER_TIMEOUT}s"
         out.state, out.reason, out.adapter, out.tried = FAILED, f"browser: {reason}", "playwright", out.tried + [f"Playwright: {reason}"]

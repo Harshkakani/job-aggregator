@@ -78,3 +78,15 @@ def test_sheet_rows_can_switch_off_and_add_companies():
 
 def test_result_counts_default_to_jobs():
     assert FetchResult([Job("A", "B", "u")]).raw == 1
+
+
+async def test_fallback_after_ats_failure_never_counts_as_a_complete_read(monkeypatch):
+    async def blocked(ctx, company):
+        raise Blocked("HTTP 429")
+
+    async def page(ctx, company):
+        return FetchResult([Job("Acme", "Valuation Analyst", "https://acme.test/1", "Mumbai")], adapter="html")
+    monkeypatch.setattr(REGISTRY["greenhouse"], "fetch", blocked)
+    monkeypatch.setattr(REGISTRY["generic"], "fetch", page)
+    out = await run_source(Context(None), make(), Plan(NOW))
+    assert out.state == OK and out.raw == 1 and not out.complete and "blocked" in out.ats_error

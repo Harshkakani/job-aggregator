@@ -105,11 +105,12 @@ def new_row(rec: Record, now: datetime) -> list:
 
 
 def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: datetime,
-         grace: timedelta = timedelta(hours=48), alive: set[str] = frozenset()) -> Diff:
+         grace: timedelta = timedelta(hours=48), alive: set[str] = frozenset(), stale: timedelta = timedelta(days=14)) -> Diff:
     """`checked` maps a source label to True (structured listing) or False (HTML scrape) for every source that was
     fetched completely in this run. Labels not present were not (fully) fetched, so their jobs are left alone.
     `alive` holds url_keys known to be open although their details were not listed.
-    A job missing from a structured source closes at once; from an HTML scrape only after `grace` without a sighting."""
+    A job missing from a structured source closes at once; from an HTML scrape only after `grace` without a sighting.
+    A job that no source has shown for `stale` closes as well, so partly read boards do not leave old rows open forever."""
     out = Diff()
     index = index_rows(rows)
     seen: set[int] = set()
@@ -126,6 +127,8 @@ def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: 
         if row["Status"] == "Closed":
             row.set("Status", "Open")
             row.set("Closed on", "")
+            if rec.sources and url_key(row["Apply link"]) not in {url_key(u) for _, u in rec.sources}:
+                row.set("Apply link", rec.sources[0][1])  # reposted under a new link; Job ID stays, it locates the row
             out.reopened.append(row)
         row.set("Last seen", to_serial(now))
         _merge_sources(row, rec)
@@ -139,10 +142,11 @@ def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: 
             row.set("Last seen", to_serial(now))
             continue
         labels = {label for label, _ in row.sources}
-        if not labels or not labels.issubset(checked):
-            continue
         last = from_serial(row["Last seen"])
-        if all(checked[label] for label in labels) or last is None or now.replace(tzinfo=None) - last >= grace:
+        expired = last is not None and now.replace(tzinfo=None) - last >= stale
+        if not expired and (not labels or not labels.issubset(checked)):
+            continue
+        if expired or all(checked[label] for label in labels) or last is None or now.replace(tzinfo=None) - last >= grace:
             row.set("Status", "Closed")
             row.set("Closed on", to_serial(now))
             out.closed.append(row)

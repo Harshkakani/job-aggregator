@@ -52,6 +52,7 @@ class FetchResult:
     tried: list[str] = field(default_factory=list)
     note: str = ""
     needs_browser: str = ""  # page to open in the headless browser when plain HTTP found nothing
+    ats_error: str = ""  # the known careers system failed and a fallback was used instead
     alive: list[str] = field(default_factory=list)  # URLs known to be open even if not listed in `jobs`
 
     @property
