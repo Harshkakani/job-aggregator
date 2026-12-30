@@ -80,10 +80,10 @@ One job can count under two systems. BambooHR, Freshteam, HiBob, JazzHR, Kula, T
 
 | Reason | Sources |
 |---|---|
-| Site blocks automated readers (includes Goldman Sachs) | 45 |
+| Site blocks automated readers | 45 |
 | Network errors: dead address, bad certificate or no answer | 36 |
 | No careers page found | 27 |
-| robots.txt forbids it | 15 |
+| robots.txt forbids it (includes Goldman Sachs) | 15 |
 | Page too slow | 3 |
 | Other HTTP error | 2 |
 

@@ -48,6 +48,8 @@ SAMPLES = {
     "getro": ("https://jobs.3one4capital.com/jobs", "GL"),
     "consider": ("https://careers.celesta.vc/jobs", "GL"),
     "quintedge": ("https://jobs.quintedge.com", "GL"),
+    "freshteam": ("https://dspim.freshteam.com/jobs", "IN"),
+    "taleo": ("https://iaea.taleo.net/careersection/ex/jobsearch.ftl", "GL"),
     "vccareers": ("https://venturecapitalcareers.com/jobs", "GL"),
 }
 

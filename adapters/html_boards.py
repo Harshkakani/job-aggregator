@@ -381,8 +381,8 @@ class Freshteam(DetailFromPage):
             title = text_of(link.select_one(".job-title")) or text_of(link)
             if m and title:
                 place = link.select_one(".location-info, .job-location") or (link.parent.select_one(".location-info, .job-location"))
-                out.append(self.job(company, title, urljoin(f"https://{host}", link["href"]).split("?")[0], location=text_of(place), job_id=m.group(1),
-                                    scope=host.split(".")[0]))
+                out.append(self.job(company, title, urljoin(f"https://{host}", link["href"]).split("?")[0], job_id=m.group(1), scope=host.split(".")[0],
+                                    location=re.sub(r"\s*(Full Time|Part Time|Contract|Internship|Intern|Temporary|Freelance)$", "", text_of(place), flags=re.I)))
         return out
 
     async def fetch(self, ctx: Context, company: Company) -> FetchResult:
