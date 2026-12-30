@@ -48,6 +48,18 @@ uv venv --python 3.11 .venv            # or: py -3.11 -m venv .venv
 
 Runs never overlap. Fetching stops after about eight minutes; anything unread is picked up first by the next run. Very large boards are read completely every six hours and newest-first in between. Pages that need a browser and showed nothing are re-read every six hours.
 
+## Refresh the Workday employers from your PC
+
+Workday refuses requests from GitHub's servers, so the hourly run cannot read the 73 employers on `myworkdayjobs.com` (BlackRock, PwC, S&P Global, Deutsche Bank and others). They answer normally from a home connection. Run this in the project folder when you want them updated, ideally once a day:
+
+```
+.venv/Scripts/python main.py --ats workday --full --no-browser --budget 900
+```
+
+It takes about 11 minutes. Start it between minute 5 and minute 35 of the hour, so that it does not write to the Sheet at the same time as the hourly run (that could create duplicate rows). Windows Task Scheduler can run it daily if you prefer.
+
+Until you run it, those jobs stay Open in the Sheet with an old "Last seen" date. They are not closed by mistake, but closed jobs are not noticed either.
+
 ## Turn on Gmail job alerts (optional, off by default)
 
 This reads job-alert emails from Naukri, LinkedIn and iimjobs. It never opens those websites. It was tested only with hand-written sample emails, so compare the first results with your real alerts.
