@@ -81,6 +81,7 @@ iRage | https://www.irage.in/careers | IN
 Estee Advisors | https://www.esteeadvisors.com/careers | IN
 WorldQuant | https://www.worldquant.com/career-listing/ | GL
 [AMCs, PMS & family offices]
+Qode Advisors | https://qodeinvest.zohorecruit.in/jobs/Careers | IN
 SBI Funds Management | https://www.sbimf.com/careers | IN
 HDFC AMC | https://www.hdfcfund.com/about-us/careers | IN
 ICICI Prudential AMC | https://www.icicipruamc.com/ | IN
@@ -153,6 +154,11 @@ DSP Family Office | https://www.dspgroup.in/ | IN
 Piramal | https://www.piramal.com/careers/ | IN
 Piramal Finance | https://www.piramalfinance.com/careers | IN
 [Global bank & asset manager centres]
+Capital Group | https://capgroup.wd1.myworkdayjobs.com/capitalgroupcareers | GL
+Brown Brothers Harriman | https://bbh.wd5.myworkdayjobs.com/BBH | GL
+AllianceBernstein (campus) | https://abglobal.wd1.myworkdayjobs.com/abcampuscareers | GL
+PineBridge Investments | https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site | GL
+IMC Trading | https://boards.greenhouse.io/imc | GL
 SEI | https://seic.wd1.myworkdayjobs.com/SEI_Global_Services | GL
 Manulife Investment Management | https://manulife.wd3.myworkdayjobs.com/MFCJH_Jobs | GL
 Nuveen / TIAA India | https://tiaa.wd1.myworkdayjobs.com/Search | GL
@@ -215,6 +221,11 @@ Balyasny | https://www.bamfunds.com/careers | GL
 ExodusPoint | https://www.exoduspoint.com/careers | GL
 Schonfeld | https://www.schonfeld.com/careers | GL
 [Research KPOs, ratings & data]
+FactEntry | https://factentry.keka.com/careers | IN
+Oxane Partners | https://oxanepartners.zohorecruit.in/jobs/Careers | IN
+Sutherland (research) | https://careers.smartrecruiters.com/Sutherland | GL
+Yubi | https://go-yubi.zohorecruit.in/jobs/Careers | IN
+Kingfish Group | https://jobs.lever.co/KingfishGroup | GL
 Wood Mackenzie | https://woodmac.wd3.myworkdayjobs.com/woodmaccareers | GL
 CRISIL | https://www.crisil.com/en/home/careers.html | IN
 ICRA | https://www.icra.in/ | IN
@@ -351,6 +362,11 @@ Redseer | https://redseer.com/careers/ | IN
 Technopak | https://www.technopak.com/careers/ | IN
 Zinnov | https://zinnov.com/careers/ | IN
 [IB boutiques & mid-market banks]
+Capital Connect Advisors | https://capconnect.freshteam.com/jobs | IN
+Finnovate | https://finnovate.zohorecruit.in/jobs/Careers | IN
+Founderlink | https://founderlink.keka.com/careers | IN
+Anplify Services | https://anplify.zohorecruit.in/jobs/Careers | IN
+Financial Technology Partners | https://job-boards.greenhouse.io/financialtechnologypartners | GL
 SBI Capital Markets | https://www.sbicaps.com/careers | IN
 Axis Capital | https://www.axiscapital.co.in/ | IN
 IDBI Capital | https://www.idbicapital.com/careers.aspx | IN
@@ -403,6 +419,7 @@ Sunflower / Mavenark Advisors | https://www.mavenark.in/ | IN
 Khaitan & Co | https://www.khaitanco.com/careers | IN
 Arpwood Capital | https://www.arpwood.com/ | IN
 [PE funds active in India]
+Blenheim Chalcot India | https://job-boards.greenhouse.io/blenheimchalcotindia | IN
 Blackstone | https://blackstone.wd1.myworkdayjobs.com/Blackstone_Careers | GL
 KKR | https://www.kkr.com/careers | GL
 Carlyle | https://www.carlyle.com/careers | GL
@@ -464,6 +481,8 @@ British International Investment | https://www.bii.co.uk/en/careers/ | GL
 IFC / World Bank | https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup | GL
 ADIA | https://www.adia.ae/en/careers | GL
 [VC funds]
+Blue Ashva Capital | https://blueashvacapital.zohorecruit.in/jobs/Careers | IN
+Acumen | https://job-boards.greenhouse.io/acumen | GL
 Peak XV Partners | https://www.peakxv.com/careers | IN
 Accel India | https://www.accel.com/careers | GL
 Blume Ventures | https://blume.vc/careers | IN
@@ -536,6 +555,10 @@ All In Capital | https://allincapital.vc/ | IN
 Seafund | https://www.seafund.in/ | IN
 Equanimity Ventures | https://equanimityinvestments.com/ | IN
 [Gulf & Singapore]
+Abu Dhabi Investment Council | https://apply.workable.com/abu-dhabi-investment-council | GL
+AHS Properties (family office) | https://apply.workable.com/ahsproperties | GL
+Mana Family Office | https://apply.workable.com/manaventures | GL
+Dalio Family Office | https://job-boards.greenhouse.io/marinomanagementllc | GL
 Mubadala | https://www.mubadala.com/en/careers | GL
 ADQ | https://www.adq.ae/careers/ | GL
 Investcorp | https://www.investcorp.com/careers/ | GL

@@ -51,3 +51,8 @@ Marsh McLennan (Mercer, Oliver Wyman) | workday | https://marsh.wd1.myworkdayjob
 Two Sigma | generic | https://careers.twosigma.com/ |
 William Blair | generic | https://www.williamblair.com/Careers |
 Janus Henderson | generic | https://www.janushenderson.com/corporate/careers/ |
+Jefferies | oracle | https://hdid.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1 |
+Warburg Pincus | greenhouse | https://boards.greenhouse.io/warburgpincusllc |
+AlphaGrep | greenhouse | https://boards.greenhouse.io/alphagrepsecurities |
+TresVista | ripplehire | https://tresvista.ripplehire.com/candidate/?token=oQ3PlEY1xyBJV58yx8ye |
+Guidepoint | greenhouse | https://boards.greenhouse.io/guidepoint |
