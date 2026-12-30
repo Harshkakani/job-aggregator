@@ -8,7 +8,7 @@ from core.models import Company
 
 HERE = Path(__file__).parent
 FETCH_BUDGET = 8 * 60          # seconds for all fetching; anything unfinished is picked up by the next run
-SOURCE_TIMEOUT = 240           # seconds for one company
+SOURCE_TIMEOUT = 300           # seconds for one company
 LANE_WIDTH = 3                 # companies fetched at once on a shared ATS domain (requests stay at 1/second)
 DETAIL_BUDGET = 75             # seconds for reading descriptions of new jobs
 FULL_SCAN_EVERY = 6            # very large boards are read completely every N hours, and newest-first in between

@@ -45,3 +45,9 @@ SBI Securities | generic | https://app393.workline.hr/Candidate/GeneralOpening.a
 Khaitan & Co | generic | https://peoplepower.khaitanco.com/candidate |
 Netscribes | generic | https://www.netscribes.com/careers |
 Temasek | successfactors | https://jobs.temasek.com.sg/ |
+Citco | oracle | https://fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1 |
+Colliers | workday | https://colliers.wd3.myworkdayjobs.com/Colliers-External-Career-Site |
+Marsh McLennan (Mercer, Oliver Wyman) | workday | https://marsh.wd1.myworkdayjobs.com/mmc/MMC |
+Two Sigma | generic | https://careers.twosigma.com/ |
+William Blair | generic | https://www.williamblair.com/Careers |
+Janus Henderson | generic | https://www.janushenderson.com/corporate/careers/ |

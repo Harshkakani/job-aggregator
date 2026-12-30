@@ -1,6 +1,7 @@
 """ATS products whose public listing is an HTML page (sometimes with JSON embedded in it)."""
 from __future__ import annotations
 
+import asyncio
 import html
 import json
 import re
@@ -183,9 +184,18 @@ class SuccessFactors(DetailFromPage):
         root = f"{parts.scheme}://{parts.netloc}{m.group(1) if m else parts.path.rstrip('/')}"
         jobs, complete, everything = {}, True, 0
         for place in ("India", "Singapore", "United Arab Emirates"):
-            start = 0
+            start, ahead = 0, {}
+
+            def read(offset: int) -> asyncio.Task:
+                return asyncio.ensure_future(ctx.http.get(
+                    f"{root}/search/?q=&locationsearch={quote(place)}&sortColumn=referencedate&sortDirection=desc&startrow={offset}"))
             while True:
-                page = await ctx.http.get(f"{root}/search/?q=&locationsearch={quote(place)}&sortColumn=referencedate&sortDirection=desc&startrow={start}")
+                try:
+                    page = await ahead.pop(start, None) if start in ahead else await read(start)
+                except BaseException:
+                    for task in ahead.values():
+                        task.cancel()
+                    raise
                 batch, total = self.parse(company, page.text, page.url)
                 if start == 0:
                     everything += total or len(batch)
@@ -196,10 +206,17 @@ class SuccessFactors(DetailFromPage):
                 start += self.PAGE
                 if not fresh or start >= total:
                     break
+                if not ctx.incremental:  # these pages answer slowly; ask for the next few while waiting (still 1 request/second)
+                    for offset in range(start, min(total, start + 5 * self.PAGE), self.PAGE):
+                        ahead.setdefault(offset, None)
+                        if ahead[offset] is None:
+                            ahead[offset] = read(offset)
                 old = batch[-1].posted and ctx.today and (ctx.today - batch[-1].posted).days > 2
                 if start >= 3500 or (ctx.incremental and total > 100 and (old or (start >= 250 and not batch[-1].posted))):
                     complete = False
                     break
+            for task in ahead.values():
+                task.cancel()
         return FetchResult(list(jobs.values()), complete, everything)
 
     async def _from_sitemap(self, ctx: Context, company: Company, root: str) -> FetchResult:

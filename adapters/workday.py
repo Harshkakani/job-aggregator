@@ -13,6 +13,12 @@ MAX_PAGES = 60
 
 def endpoints(ats_url: str) -> tuple[str, str, str]:
     """(api base, public base, scope) for either Workday URL style."""
+    # "host/tenant/site": a few employers use a host name that differs from their tenant name.
+    m = re.match(r"https://([\w-]+)\.(wd\d+)\.myworkdayjobs\.com/([a-z]+)/([\w-]+)$", ats_url)
+    if m:
+        name, dc, tenant, site = m.groups()
+        host = f"https://{name}.{dc}.myworkdayjobs.com"
+        return f"{host}/wday/cxs/{tenant}/{site}", f"{host}/{site}", f"{tenant}/{site}"
     m = re.match(r"https://([\w-]+)\.(wd\d+)\.myworkdayjobs\.com/([\w-]+)", ats_url)
     if m:
         tenant, dc, site = m.groups()
