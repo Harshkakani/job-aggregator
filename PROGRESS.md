@@ -94,7 +94,7 @@ Another **179 sources load but show no openings I could recognise**. Many are sm
 Known gaps:
 - **VC coverage is thin:** 30 open jobs. Most Indian funds have no careers system, and Getro boards show only their top matches.
 - **CFA Institute** now shows a bot challenge, and **venturecapitalcareers.com** exposes only about 20 mostly US jobs.
-- **iCIMS is unproven.** Its addresses did not resolve from this PC or from GitHub, so that adapter has never read a real employer. Wipfli India is waiting on it. Taleo works on two real sites, but I found no finance employer in your locations that uses it.
+- **iCIMS is unproven.** Its addresses did not resolve from this PC or from GitHub, so that adapter has never read a real employer. Wipfli India is waiting on it. Taleo works on two real sites, but not for Societe Generale, the one finance employer here set up on it: see its row in the Companies tab.
 - **"Other finance" is broad.** You asked me to keep unclear titles, so expect some noise there.
 - **Experience** is filled in for 830 of 1,346 jobs, and the posted date for 1,086. The rest did not state it, or it could not be read.
 
