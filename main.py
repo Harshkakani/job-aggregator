@@ -82,6 +82,10 @@ async def run(args) -> int:
     for r in table:
         if r["Detected ATS"] in REGISTRY and r["Detected ATS"] != "generic" and r["Adapter used"] in ("playwright", "html") and not r["All postings seen"]:
             previous[str(r["Company"])].update(last_ok=None, adapter="")  # only a fallback answered, with nothing: its real system is still unread
+    old_url = {str(r["Company"]): str(r["ATS board URL"]) for r in table}
+    for c in companies:
+        if c.name in previous and c.ats_url and c.ats_url != old_url[c.name]:
+            previous[c.name].update(last_ok=None, adapter="")  # its careers address was corrected since the last read
     chosen = [c for c in companies if c.active and (not args.only or any(o.lower() in c.name.lower() for o in args.only))
               and (not args.ats or c.ats in args.ats)]
     plan = Plan(now, args.full, previous)
