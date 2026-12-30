@@ -22,7 +22,6 @@ log = logging.getLogger("http")
 BOT_TOKEN = "FinanceJobsBot"
 USER_AGENT = f"{BOT_TOKEN}/1.0 (automated job-listing reader; max 1 request/second; respects robots.txt)"
 MIN_INTERVAL = 1.05
-DOMAIN_INTERVAL = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}  # 429s at 1 request/second from GitHub's servers
 QUIET = 75.0      # seconds of silence after a first 429
 MAX_WAIT = 75.0   # give up instead of queueing longer than this for a slot (sites with very long Crawl-delay)
 
@@ -98,7 +97,7 @@ class DomainLimiter:
         delay = self.delays.get(domain, 0.0)
         if delay > MAX_WAIT / 2 and slot - now > MAX_WAIT:
             raise CrawlDelay(f"{domain} asks for {delay:.0f}s between requests")
-        self._next[domain] = slot + max(self.interval, delay, DOMAIN_INTERVAL.get(domain, 0.0) if self.interval >= 1 else 0.0)
+        self._next[domain] = slot + max(self.interval, delay)
         if slot > now:
             await asyncio.sleep(slot - now)
             self._check(domain)

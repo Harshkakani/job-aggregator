@@ -76,13 +76,6 @@ async def test_second_429_closes_the_domain_for_this_run(clock):
     assert len(seen) == 2 and seen[1] - seen[0] >= module.QUIET
 
 
-async def test_workday_is_read_more_slowly(clock):
-    limiter, began = DomainLimiter(), clock[0]
-    for tenant in "abc":
-        await limiter.wait(f"https://{tenant}.wd1.myworkdayjobs.com/")
-    assert clock[0] - began >= 6
-
-
 async def test_challenge_page_is_a_block(clock):
     def handler(request):
         return httpx.Response(404) if request.url.path == "/robots.txt" else httpx.Response(200, text="<title>Just a moment...</title>")

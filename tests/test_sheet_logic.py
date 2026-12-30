@@ -102,9 +102,11 @@ def test_updates_follow_a_user_sort_and_never_touch_user_columns():
     assert [w["range"] for w in sheet.writes] == ["L3:L3"]
 
 
-def test_unseen_for_two_weeks_closes_even_without_a_complete_read():
+def test_unseen_for_two_weeks_closes_only_if_the_source_answered():
     rows = rows_from(diff([], merge_jobs([job()]), {}, NOW))
-    assert diff(rows, [], {}, NOW + timedelta(days=15)).closed
+    assert not diff(rows, [], {}, NOW + timedelta(days=90)).closed
+    assert not diff(rows, [], {}, NOW + timedelta(days=13), read={"Acme Capital"}).closed
+    assert diff(rows, [], {}, NOW + timedelta(days=15), read={"Acme Capital"}).closed
 
 
 def test_reopened_job_gets_its_new_link():

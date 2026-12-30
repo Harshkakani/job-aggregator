@@ -24,7 +24,7 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 - **Same company + same normalised title + same city = one row**, as specified, even when the employer has several requisitions. All links are listed in Source.
 - **Values are written to the Sheet as RAW**, so text scraped from a website can never run as a formula. Dates are written as real date values.
 - **Closing jobs**: a job closes at once when it leaves a structured source (JSON feed) that was read completely. For scraped HTML pages it closes after 48 hours without a sighting, because a page redesign looks the same as a removed job. Nothing closes when a source failed or was only partly read.
-- **Jobs unseen for 14 days close anyway.** Some boards can only be read partly, so without this their old rows would stay open forever.
+- **Jobs unseen for 14 days close, but only if their source answered.** Some boards can only be read partly, so without this their old rows would stay open forever. If a source cannot be read at all, its jobs stay Open with an old Last seen date.
 - **When a company's known careers system fails**, the fallbacks are still tried, but the company stays marked as failed unless they find jobs, and nothing is closed.
 - **Today tab has no My status/Notes columns**, because it is rebuilt every run and anything typed there would be lost. Use All Jobs for those.
 
@@ -37,6 +37,7 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 - **Tests** use recorded responses, with recruiter email addresses and site keys replaced.
 
 ## Corrections worth knowing
+- **Workday blocks GitHub's servers.** I first treated its 429 replies as a speed problem and added pauses and retries. That was wrong: they come within the first few requests at any speed, and in five GitHub runs only two reads of a `*.myworkdayjobs.com` employer succeeded. The same employers answer normally from this PC at 1 request/second. I did not try to get round this from GitHub (no proxies, no disguised client). The hourly run makes a couple of attempts, stops, and lists the unread employers in Needs Attention. Reading them needs `python main.py --ats workday` on your PC (see README).
 - **Rows removed once.** After the first live runs I tightened the title filter and deleted 57 rows I had added earlier the same night that no longer matched (mostly personal-loan and credit-card "portfolio managers"). None had anything in My status or Notes. The program itself never deletes rows.
 - **CFA Institute crawl delay.** Its robots.txt asks for one request per hour. While exploring, my client capped crawl delays at 10 seconds, so I sent that site about eight requests in a few minutes before I noticed. The cap is gone: crawl delays are now honoured in full, and this source is read with one request per run, at least an hour apart. It covers only the first page of its India search.
 - **venturecapitalcareers.com** serves a bot challenge on its India page and disallows `?page=` in robots.txt. Only its open listing page (about 20 jobs, mostly US) is read.

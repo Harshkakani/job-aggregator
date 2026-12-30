@@ -112,7 +112,8 @@ async def run(args) -> int:
     else:
         # Sources with zero postings now but some before are suspicious, unless a structured feed says so explicitly.
         suspicious = {o.label for o in outcomes if o.state == OK and not o.structured and o.raw == 0}
-        changes = diff(rows, records, {k: v for k, v in checked.items() if k not in suspicious}, now, timedelta(hours=CLOSE_GRACE_HOURS), alive)
+        changes = diff(rows, records, {k: v for k, v in checked.items() if k not in suspicious}, now, timedelta(hours=CLOSE_GRACE_HOURS), alive,
+                       read={o.label for o in outcomes if o.state == OK and o.raw})
         store.write_job_changes(changes.updated)
         store.append_jobs(changes.new)
         today = store.write_today(now)

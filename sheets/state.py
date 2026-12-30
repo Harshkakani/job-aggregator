@@ -105,12 +105,15 @@ def new_row(rec: Record, now: datetime) -> list:
 
 
 def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: datetime,
-         grace: timedelta = timedelta(hours=48), alive: set[str] = frozenset(), stale: timedelta = timedelta(days=14)) -> Diff:
+         grace: timedelta = timedelta(hours=48), alive: set[str] = frozenset(), stale: timedelta = timedelta(days=14),
+         read: set[str] = frozenset()) -> Diff:
     """`checked` maps a source label to True (structured listing) or False (HTML scrape) for every source that was
     fetched completely in this run. Labels not present were not (fully) fetched, so their jobs are left alone.
     `alive` holds url_keys known to be open although their details were not listed.
     A job missing from a structured source closes at once; from an HTML scrape only after `grace` without a sighting.
-    A job that no source has shown for `stale` closes as well, so partly read boards do not leave old rows open forever."""
+    `read` holds the labels that answered at all in this run, even if only partly. A job unseen for `stale` closes too when
+    all its sources are in `read`, so partly read boards do not leave old rows open forever. A source that cannot be
+    read says nothing about its jobs, so they stay open however long that lasts."""
     out = Diff()
     index = index_rows(rows)
     seen: set[int] = set()
@@ -143,7 +146,7 @@ def diff(rows: list[Row], records: list[Record], checked: dict[str, bool], now: 
             continue
         labels = {label for label, _ in row.sources}
         last = from_serial(row["Last seen"])
-        expired = last is not None and now.replace(tzinfo=None) - last >= stale
+        expired = bool(labels) and labels.issubset(read) and last is not None and now.replace(tzinfo=None) - last >= stale
         if not expired and (not labels or not labels.issubset(checked)):
             continue
         if expired or all(checked[label] for label in labels) or last is None or now.replace(tzinfo=None) - last >= grace:
