@@ -90,3 +90,18 @@ async def test_fallback_after_ats_failure_never_counts_as_a_complete_read(monkey
     monkeypatch.setattr(REGISTRY["generic"], "fetch", page)
     out = await run_source(Context(None), make(), Plan(NOW))
     assert out.state == OK and out.raw == 1 and not out.complete and "blocked" in out.ats_error
+
+
+async def test_rate_limited_source_gets_a_second_try(monkeypatch):
+    from core.pipeline import fetch_all
+    calls = []
+
+    async def flaky(ctx, company):
+        calls.append(company.name)
+        if len(calls) == 1:
+            raise Blocked("HTTP 429 (rate limited)")
+        return FetchResult([])
+    monkeypatch.setattr(REGISTRY["greenhouse"], "fetch", flaky)
+    company = make(origin="board")
+    out = await fetch_all(Context(None), [company], Plan(NOW), budget=100)
+    assert calls == ["Acme", "Acme"] and [o.state for o in out] == [OK]

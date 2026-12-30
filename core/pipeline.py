@@ -200,6 +200,7 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
     for company in companies:
         lanes.setdefault(registrable_domain(company.ats_url or company.careers_url or company.name), []).append(company)
     outcomes: list[Outcome] = []
+    retried: set[str] = set()
     deadline = time.monotonic() + budget
     gate = asyncio.Semaphore(120)
     waiting: asyncio.Queue[Outcome | None] = asyncio.Queue()
@@ -218,6 +219,11 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
                     task.cancel()
                 outcomes.append(await task)
             o = outcomes[-1]
+            if o.state == FAILED and "429" in o.reason and company.name not in retried and deadline - time.monotonic() > 60:
+                retried.add(company.name)  # the whole domain has slowed down by now, so try once more at the end
+                outcomes.pop()
+                queue.append(company)
+                continue
             if o.needs_browser and ctx.browser is not None:
                 waiting.put_nowait(o)
                 continue
