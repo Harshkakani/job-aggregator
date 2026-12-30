@@ -75,3 +75,12 @@ def test_category():
 def test_country_codes():
     assert locate("SG, 238891").country == "Singapore" and locate("Dubai, AE").country == "UAE" and locate("AE").country == "UAE"
     assert not locate("Sioux Falls, SD, US").keep
+
+
+def test_noise_seen_in_the_first_live_run():
+    for title in ("RPMG:Cluster Portfolio Manager - Business Loan - Field", "Portfolio Manager - Credit Cards", "Bharat Banking: Area Portfolio Manager- Microfinance",
+                  "New Private Markets Global Awards", "Investor Charter for Investment Advisor", "Assistant Vice President, Financial Crime Investigations, Group Wholesale Banking",
+                  "Investment - ExodusPoint Jobs Page", "ED Technical Delivery & Development Head, Digital Wholesale Banking"):
+        assert not is_relevant(title), title
+    for title in ("Credit Analyst - Commercial Banking", "Portfolio Manager", "Opening For Senior Rating Analyst", "Director / VP - Family office", "Associate - Investments"):
+        assert is_relevant(title), title

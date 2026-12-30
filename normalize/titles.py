@@ -69,7 +69,10 @@ HARD = re.compile(r"""
     \b(software\ (engineer\w*|develop\w*|test\w*)|developer|programmer|full[- ]?stack|front[- ]?end|back[- ]?end|dev\s?ops|sre|engineer(ing)?|architect|scrum|cyber\w*|data\ scien\w+|application\ support|production\ support
       |technology\ (lead|manager|audit|risk|operations|support)|tech\ lead|human\ resources?|\bhr\b|recruit(er|ing|ment)|talent\ acquisition|sales|telecall\w*|dealer|relationship\ manager|operations?|\bops\b|middle\ office|back\ office
       |settlements?|reconciliation\w*|kyc|aml|onboarding|customer|client\ servic\w+|account(ant|ing)|audit(or|ing)?|market\ research|(user|ai|ml|llm|security|threat|vulnerability|dark\ web)\ research\w*|clinical|marketing|executive\ assistant
-      |administrative|secretary|product\ (owner|manager|management)|project\ manager|program(me)?\ manager|business\ analyst|legal|counsel|paralegal|compliance|payroll|scientist|quality\ assurance|trade\ support|teller)\b
+      |administrative|secretary|product\ (owner|manager|management)|project\ manager|program(me)?\ manager|business\ analyst|legal|counsel|paralegal|compliance|payroll|scientist|quality\ assurance|trade\ support|teller
+      |micro\s?finance|personal\ loans?|business\ loans?|farmer\w*|(credit\ )?cards?|unsecured\ lending|branch\ banking|rb|rl|rpmg|credit\ maint\w*|credit\ vetting|email\ channel|crm|channel\ lead
+      |investor\ charter|jobs\ page|awards?|event\ registration|expense\ \w+|reg(ulatory)?\ reporting|statutory\ reporting|gl\ reporting|workday|financial\ crime|investigations?
+      |technical\ (delivery|implementation)|client\ implementation|data\ governance|intelligent\ automation|organi[sz]ation\ \w+|branch)\b
 """, re.I | re.X)
 HARD_CASED = re.compile(r"\bIT (support|audit|manager|risk|project|analyst)\b")
 
