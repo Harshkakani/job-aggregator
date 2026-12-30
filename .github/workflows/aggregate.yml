@@ -8,9 +8,9 @@ on:
         type: boolean
         default: false
   repository_dispatch:
-    types: [run-aggregator]          # sent hourly by cron-job.org (main trigger)
+    types: [run-aggregator]          # sent by cron-job.org hourly, 8:00-19:00 India time (main trigger)
   schedule:
-    - cron: "50 */6 * * *"           # backup in case cron-job.org stops
+    - cron: "20 3,8,13 * * *"        # backup in case cron-job.org stops: 8:50, 13:50 and 18:50 India time
 
 permissions:
   contents: read

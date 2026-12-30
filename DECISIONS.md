@@ -19,6 +19,16 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 - **Retail lending is left out** (personal loans, cards, microfinance, collections), even when the title says "Portfolio Manager" or "Credit Analyst". Corporate and unlabelled credit analyst roles are kept.
 - **Categories follow the title first**, then the type of firm. For example, "Associate" at a VC fund is tagged VC.
 
+## Experience filter (added 30 December, at your request)
+- **A job is kept only if its experience range contains 1, 2, 3, 4 or 5 years.** So 2-5, 4-7, 3+ and 5+ stay; 6+, 8-12 and "minimum 10" go. The range is `EXPERIENCE_YEARS` in `config/settings.py`.
+- **When a posting states several requirements, the first one counts**, because later ones are usually sub-requirements ("10+ years, including 3 in M&A").
+- **When nothing is stated**, the job stays and shows "Not stated", unless the title is clearly senior (Director, Vice President, Head, Partner, Principal, Senior Manager) or an internship or campus programme. AVP, Manager and Associate stay.
+- **A new job waits until its description has been read**, so nothing is added on a guess. If a run is out of time, the next one reads it.
+- **Filtered jobs are remembered** in the hidden "Filtered Out" tab for 30 days, so their descriptions are not fetched again every hour.
+- **All earlier jobs were cleared** on 30 December before the refresh. No row had anything in My status or Notes.
+- **Check Manually** lists companies with no readable jobs. The technical "Needs Attention" tab is hidden, not deleted, because the health check uses it.
+- **Goldman Sachs** is read from its public Oracle job site, which has no robots.txt restrictions. Its other site, `higher.gs.com`, forbids robots and is not read.
+
 ## Data model
 - **Job ID** is stored as `ats:board:id`, because plain IDs repeat between companies.
 - **Same company + same normalised title + same city = one row**, as specified, even when the employer has several requisitions. All links are listed in Source.
@@ -31,7 +41,7 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 ## Running
 - **Run time.** Fetching stops after 8 minutes. Because all Workday employers share one domain and one request per second, large boards are read completely every 6 hours and newest-first in between. Whatever is not reached goes first next time. Including setup, runs take 8 to 10 minutes.
 - **Headless-browser pages** that showed no jobs are re-read every 6 hours, not hourly.
-- **Trigger minute.** cron-job.org fires at minute 50 (India time). GitHub's backup runs every 6 hours at minute 50 UTC. The two never overlap, because GitHub queues the second.
+- **Trigger times.** cron-job.org fires hourly from 8:00 to 19:00 India time (changed from round the clock on 30 December, at your request). GitHub's backup runs at 8:50, 13:50 and 18:50. The two never overlap, because GitHub queues the second. Jobs posted overnight are picked up at 8:00.
 - **Extra columns.** The Companies tab has four more columns than you asked for (all postings seen, last OK, last non-zero count, board URL). The health check needs them.
 - **Company list.** `config/seeds.txt` is the raw list, `config/overrides.txt` holds manual corrections, and `config/companies.csv` is what the program reads.
 - **Tests** use recorded responses, with recruiter email addresses and site keys replaced.

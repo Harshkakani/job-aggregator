@@ -1,4 +1,4 @@
-"""Create (or update) the single cron-job.org job that triggers the workflow every hour. Reads .env; run locally only.
+"""Create (or update) the single cron-job.org job that triggers the workflow hourly from 8:00 to 19:00 India time. Reads .env; run locally only.
    python -m tools.setup_cron           create or update, then show the job
    python -m tools.setup_cron --status  show the job and its latest executions"""
 import json
@@ -9,7 +9,8 @@ from dotenv import dotenv_values
 
 API = "https://api.cron-job.org"
 TITLE = "job-aggregator trigger"
-MINUTE = 50
+HOURS = list(range(8, 20))  # 8:00 to 19:00, India time
+MINUTE = 0
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
         job = {
             "title": TITLE, "enabled": True, "saveResponses": True, "requestMethod": 1,  # 1 = POST
             "url": "https://api.github.com/repos/Harshkakani/job-aggregator/dispatches",
-            "schedule": {"timezone": "Asia/Kolkata", "expiresAt": 0, "hours": [-1], "mdays": [-1], "minutes": [MINUTE], "months": [-1], "wdays": [-1]},
+            "schedule": {"timezone": "Asia/Kolkata", "expiresAt": 0, "hours": HOURS, "mdays": [-1], "minutes": [MINUTE], "months": [-1], "wdays": [-1]},
             "notification": {"onFailure": True, "onSuccess": False, "onDisable": True},
             "extendedData": {
                 "headers": {"Authorization": f"Bearer {env['GH_DISPATCH_TOKEN']}", "Accept": "application/vnd.github+json",

@@ -7,10 +7,14 @@ Collects finance job postings (India, UAE, Singapore, remote) from company caree
 | Tab | What it holds |
 |---|---|
 | Today | Jobs first seen today (India time), newest first. Rebuilt every run, so don't type here. |
-| All Jobs | Every job found. **My status** and **Notes** are yours; the program never writes to them. You can sort and filter freely. |
+| All Jobs | Every job found that fits the experience range (1 to 5 years). **My status** and **Notes** are yours; the program never writes to them. You can sort and filter freely. |
 | Companies | Every source, its careers system and last result. Set **Active (Y/N)** to N to stop reading one. |
-| Needs Attention | Sources that failed or look broken, with the reason and what was tried. |
+| Check Manually | Companies the program gets no jobs from, with a link to each careers page. |
 | Run Log | One line per run. |
+
+Two working tabs are hidden: **Needs Attention** (technical reasons for failures) and **Filtered Out** (jobs outside the experience range). Right-click any tab to unhide them.
+
+**Experience:** a job is kept when its range includes any year from 1 to 5, so 4-7 years stays and 6+ goes. "Not stated" means the posting gives no number. To change the range, edit `EXPERIENCE_YEARS` in `config/settings.py`.
 
 **Closed** means the job disappeared from its source. Jobs from structured feeds close at once. Jobs read from plain web pages close after 48 hours unseen, because those pages are less reliable. A source that fails, or is read only partly, never closes anything.
 
@@ -42,8 +46,8 @@ uv venv --python 3.11 .venv            # or: py -3.11 -m venv .venv
 
 ## Schedule
 
-- **Main:** cron-job.org job "job-aggregator trigger" sends a `run-aggregator` event to GitHub at minute 50 of every hour. Check it with `python -m tools.setup_cron --status`; run the same command without `--status` to recreate it, for example after changing the GitHub token in `.env`.
-- **Backup:** GitHub's own schedule every six hours.
+- **Main:** cron-job.org job "job-aggregator trigger" sends a `run-aggregator` event to GitHub every hour from 8:00 to 19:00 India time. The hours are set in `tools/setup_cron.py`. Check it with `python -m tools.setup_cron --status`; run the same command without `--status` to recreate it, for example after changing the GitHub token in `.env`.
+- **Backup:** GitHub's own schedule at 8:50, 13:50 and 18:50 India time.
 - **By hand:** `gh workflow run aggregate.yml`, or the "Run workflow" button.
 
 Runs never overlap. Fetching stops after about eight minutes; anything unread is picked up first by the next run. Very large boards are read completely every six hours and newest-first in between. Pages that need a browser and showed nothing are re-read every six hours.
@@ -53,10 +57,10 @@ Runs never overlap. Fetching stops after about eight minutes; anything unread is
 Workday refuses requests from GitHub's servers, so the hourly run cannot read the 73 employers on `myworkdayjobs.com` (BlackRock, PwC, S&P Global, Deutsche Bank and others). They answer normally from a home connection. Run this in the project folder when you want them updated, ideally once a day:
 
 ```
-.venv/Scripts/python main.py --ats workday --full --no-browser --budget 900
+.venv/Scripts/python main.py --ats workday --full --no-browser --budget 900 --detail-budget 300
 ```
 
-It takes about 11 minutes. Start it between minute 5 and minute 35 of the hour, so that it does not write to the Sheet at the same time as the hourly run (that could create duplicate rows). Windows Task Scheduler can run it daily if you prefer.
+It takes 10 to 15 minutes. Run it before 7:40 or after 19:15. During the day, start it between minute 15 and minute 35 of the hour, so that it does not write to the Sheet at the same time as the hourly run (that could create duplicate rows). Windows Task Scheduler can run it daily if you prefer.
 
 Until you run it, those jobs stay Open in the Sheet with an old "Last seen" date. They are not closed by mistake, but closed jobs are not noticed either.
 
