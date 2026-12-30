@@ -12,10 +12,7 @@ The Sheet was cleared and refilled with a full read of all 620 active sources. I
 
 ## What you need to do
 
-1. **Refresh the 73 Workday employers from your PC once a day.** Workday refuses GitHub's servers. Start it at about 7:30, and no later than 7:40, or after 19:15. It takes 10 to 15 minutes:
-   ```
-   .venv/Scripts/python main.py --ats workday --full --no-browser --budget 900 --detail-budget 300
-   ```
+1. **Keep this PC on and awake at 13:15.** A Task Scheduler task, "Job Aggregator - Workday refresh", reads the 73 Workday employers then, because Workday refuses GitHub's servers. If the PC is off, the task runs later.
 2. **Gmail alerts (optional).** They are the only route to Naukri, LinkedIn and iimjobs. The steps are in README.md under "Turn on Gmail job alerts". Tested only on sample emails.
 3. **Renew the GitHub token before 29 March 2027.** Put the new one in `.env` and run `python -m tools.setup_cron`.
 

@@ -41,6 +41,7 @@ Choices made while building, with the reason for each. Newest at the bottom of e
 ## Running
 - **Run time.** Fetching stops after 8 minutes. Because all Workday employers share one domain and one request per second, large boards are read completely every 6 hours and newest-first in between. Whatever is not reached goes first next time. Including setup, runs take 8 to 10 minutes.
 - **Headless-browser pages** that showed no jobs are re-read every 6 hours, not hourly.
+- **Workday task.** A Windows task on your PC runs `tools/refresh_workday.ps1` daily at 13:15 (you asked for midday). Quarter past avoids the hourly run, and a late start waits for minute 15 so that two runs do not write to the Sheet together.
 - **Trigger times.** cron-job.org fires hourly from 8:00 to 19:00 India time (changed from round the clock on 30 December, at your request). GitHub's backup runs at 8:50, 13:50 and 18:50. The two never overlap, because GitHub queues the second. Jobs posted overnight are picked up at 8:00.
 - **Extra columns.** The Companies tab has four more columns than you asked for (all postings seen, last OK, last non-zero count, board URL). The health check needs them.
 - **Company list.** `config/seeds.txt` is the raw list, `config/overrides.txt` holds manual corrections, and `config/companies.csv` is what the program reads.
