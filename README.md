@@ -57,10 +57,10 @@ Runs never overlap. Fetching stops after about eight minutes; anything unread is
 Workday refuses requests from GitHub's servers, so the hourly run cannot read the 73 employers on `myworkdayjobs.com` (BlackRock, PwC, S&P Global, Deutsche Bank and others). They answer normally from a home connection. A Windows Task Scheduler task on your PC, "Job Aggregator - Workday refresh", reads them daily at 13:15. The PC must be on, awake and signed in. If it was off or asleep, the task runs when it is next available, in a quiet part of the hour. The log is `out/workday_task.log`. To run it by hand, use this in the project folder:
 
 ```
-.venv/Scripts/python main.py --ats workday --full --no-browser --budget 900 --detail-budget 300
+.venv/Scripts/python main.py --ats workday --full --no-browser --budget 1500 --detail-budget 600
 ```
 
-It takes 10 to 15 minutes. Run it before 7:40 or after 19:15. During the day, start it between minute 15 and minute 35 of the hour, so that it does not write to the Sheet at the same time as the hourly run (that could create duplicate rows). To change the time, open Task Scheduler, open the task and edit its trigger; choose a time between minute 15 and minute 30.
+It takes 10 to 35 minutes. Run it before 7:20 or after 19:15. During the day, start it between minute 13 and minute 20 of the hour, so that it does not write to the Sheet at the same time as the hourly run (that could create duplicate rows). To change the time, open Task Scheduler, open the task and edit its trigger; choose a time between minute 13 and minute 20. Leave several hours between runs: Workday refused a second run 30 minutes after a large one.
 
 Until you run it, those jobs stay Open in the Sheet with an old "Last seen" date. They are not closed by mistake, but closed jobs are not noticed either.
 

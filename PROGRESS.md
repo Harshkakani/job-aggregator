@@ -1,6 +1,6 @@
 # Progress report - 30 December 2026 (midday update)
 
-The Sheet was cleared and refilled with a full read of all 620 active sources. It holds **840 open jobs**, all with an experience range that includes 1 to 5 years or with no experience stated.
+The Sheet was cleared and refilled from the 620 active sources, except that 31 Workday employers were not read: the refresh ran out of time, and Workday then refused a second attempt. A catch-up run is set for 18:15 today. Still to be read: Ankura, Apollo, Ares, BRG, Bain Capital, Baker Tilly, Blackstone, Brookfield, CDPQ, CPP Investments, Carlyle, Citi, Colliers, Cushman & Wakefield, Eastspring, FTI Consulting, Genpact, Houlihan Lokey, Invesco, JLL, Knight Frank India, Moelis, OTPP, Oaktree, PJT Partners, Piper Sandler, RSM US (USI), Raymond James, Rothschild & Co, Stout, UOB. It holds **840 open jobs**, all with an experience range that includes 1 to 5 years or with no experience stated.
 
 ## What changed today
 
