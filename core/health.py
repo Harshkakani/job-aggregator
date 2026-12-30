@@ -21,7 +21,8 @@ def company_rows(companies: list[Company], outcomes: list[Outcome], latest: dict
     rows = []
     for c in companies:
         old, o = latest.get(c.name, {}), done.get(c.name)
-        active = str(old.get("Active (Y/N)", "")).strip().upper() or ("Y" if c.active else "N")
+        # c.active already combines the config file with the user's choice; re-check in case the user edited it during the run.
+        active = "Y" if c.active and str(old.get("Active (Y/N)", "")).strip().upper() != "N" else "N"
         if c.ats == "gmail":
             active = "Y" if c.active else "N"
         adapter, status = old.get("Adapter used", ""), old.get("Last status", "")
