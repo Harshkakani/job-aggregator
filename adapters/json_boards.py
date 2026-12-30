@@ -140,6 +140,29 @@ class BambooHR(Adapter):
 
 
 @register
+class MyNextHire(Adapter):
+    name = "mynexthire"
+
+    def parse(self, company: Company, data: dict, host: str) -> list[Job]:
+        out = []
+        for item in data.get("reqDetailsBOList") or []:
+            job = self.job(company, item.get("reqTitle"), f"https://{host}/employer/jobs?src=careers&reqId={item['reqId']}", location=item.get("location") or item.get("locationAddress"),
+                           job_id=item["reqId"], description=item.get("jdDisplay") or "", scope=host.split(".")[0])
+            low, high = item.get("expMin"), item.get("expMax")
+            if high:
+                job.experience = f"{low or 0:g}-{high:g} years"
+            elif low:
+                job.experience = f"{low:g}+ years"
+            out.append(job)
+        return out
+
+    async def fetch(self, ctx: Context, company: Company) -> FetchResult:
+        host = host_of(company.ats_url)
+        data = await ctx.http.post_json(f"https://{host}/employer/careers/reqlist/get", {"source": "careers", "code": "", "filterByBuId": -1})
+        return FetchResult(self.parse(company, data, host))
+
+
+@register
 class Keka(Adapter):
     name = "keka"
 

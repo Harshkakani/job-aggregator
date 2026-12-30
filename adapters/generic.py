@@ -15,9 +15,10 @@ from detect.fingerprints import find_ats
 from normalize import clean_text, extract_experience, is_relevant, locate, parse_date
 from .base import REGISTRY, Adapter, Context, join_places, register
 
-JOB_PATH = re.compile(r"/(job|jobs|career|careers|vacanc\w+|opening\w*|position\w*|opportunit\w+|current-openings?|job-?description\w*|jobdetails?|join-us)/[^/?#]{4,}", re.I)
+JOB_PATH = re.compile(r"/(job|jobs|career|careers|vacanc\w+|opening\w*|position\w*|opportunit\w+|current-openings?|job-?description\w*|jobdetails?|job-details?|apply-job|join-us)/[^/?#]{4,}|/\w*(job-?detail|career-?s?detail|job-?description|vacancy-?detail)\w*(\.\w+)?/?$", re.I)
 NOT_JOB = re.compile(r"/(category|categories|tag|page|author|feed|blog|news|life|culture|benefits|faq|team|people|search|login|privacy|departments?|locations?|students?|graduates?)(/|$)"
                      r"|\.(pdf|jpe?g|png|docx?)$", re.I)
+NOT_LISTING = re.compile(r"/(blog|news|media/news|perspectives|insights?|podcast|products?|solution|investment-advisory|strategies|investing)/|\.(jpe?g|png|pdf)(\?|$)", re.I)
 MAX_DETAIL = 25
 
 
@@ -148,7 +149,7 @@ def rss_jobs(adapter: Adapter, company: Company, xml: str, base: str) -> list[Jo
 
 
 # -- (c) HTML -------------------------------------------------------------------------
-_GENERIC_TEXT = re.compile(r"^(apply( now| here| online)?|view( job| details| more| all.*)?|read more|know more|learn more|details|more|click here|submit.*|share|download.*|see (all|more).*"
+_GENERIC_TEXT = re.compile(r"^(apply( now| here| online)?|view( job| details| more| all.*| (and|&) apply)?|read more|know more|learn more|details|more|click here|submit.*|share|download.*|see (all|more).*"
                            r"|open positions?|current openings?|careers?|jobs?|join us|home|contact.*|back.*|next|previous|\d+)\W*$", re.I)
 _PLACE_CLASS = re.compile(r"location|city|place|office", re.I)
 _HEADING = ["h1", "h2", "h3", "h4", "h5", "h6", "strong", "b", "button", "summary", "dt"]
@@ -158,8 +159,11 @@ _CLASS_TITLE = re.compile(r"(job|position|opening|career|vacancy|role|accordion|
 def html_jobs(adapter: Adapter, company: Company, page: str, base: str) -> list[Job]:
     """Find job titles in a page: links to job pages first, then headings/accordions that read like finance job titles."""
     soup = BeautifulSoup(page, "lxml")
-    for tag in soup(["script", "style", "noscript", "nav", "footer", "form", "select"]):
+    for tag in soup(["script", "style", "noscript", "nav", "footer", "select"]):
         tag.decompose()
+    for tag in soup("form"):  # drop application forms, but not the page-wide form of ASP.NET sites
+        if not tag.decomposed and len(tag.find_all("a", href=True)) < 5:
+            tag.decompose()
     host, out, seen = urlsplit(base).hostname, [], set()
 
     def near(node) -> tuple[str, str]:
@@ -214,8 +218,14 @@ def html_jobs(adapter: Adapter, company: Company, page: str, base: str) -> list[
     # Many small firms list openings as plain headings or accordions with no page of their own.
     for tag in soup.find_all(_HEADING) + soup.find_all(class_=_CLASS_TITLE) + soup.select("table td:first-child, table td:nth-child(2), tbody th, li > span:first-child"):
         title = clean_text(tag.get_text(" "))
-        if 5 <= len(title) <= 90 and looks_like_title(title, company.category):
+        if 5 <= len(title) <= 90 and not _NOT_OPENING.search(title) and looks_like_title(title, company.category):
             add(title, base + "#" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), tag)
+    # Last: plain text that reads like a finance job title, on pages that talk about applying.
+    if re.search(r"career|job|opening|opportunit|join|vacanc|work-with|people", base, re.I) and re.search(r"\b(apply|openings?|vacanc|positions?|resume|cv)\b", soup.get_text(" "), re.I):
+        for text in soup.find_all(string=True):
+            title = clean_text(text).strip(" -–|:•")
+            if 8 <= len(title) <= 80 and len(title.split()) <= 9 and not _NOT_OPENING.search(title) and looks_like_title(title, company.category):
+                add(title, base + "#" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), text.parent)
     # Job descriptions offered as documents: "JD - Research Associate.pdf"
     for link in soup.find_all("a", href=re.compile(r"\.(pdf|docx?)(\?|$)", re.I)):
         title = re.sub(r"(?i)^\s*(jd|job description)\s*[-–:]*\s*", "", clean_text(link.get_text(" ")))
@@ -227,6 +237,7 @@ def html_jobs(adapter: Adapter, company: Company, page: str, base: str) -> list[
 _ROLE = re.compile(r"\b(analysts?|associates?|manager|intern(ship)?|trainee|vice president|vp|avp|director|principal|head|lead|executive|officer|specialist|consultant|researcher|economist|strategist"
                    r"|partner|advis[oe]r|valuer|modell?er|dealer|trader|fellow)\b", re.I)
 _PROSE = re.compile(r"\b(our|we|you|your|why|how|what|meet|about|welcome|join|insights?|report|awards?|services|solutions|testimonial|said|says|years? of)\b|[?!]|\.\s", re.I)
+_NOT_OPENING = re.compile(r"\b(sebi|regn?|registration|registered|inh\d*|inp\d*|grievance|compliance|principal officer|nodal|investor relations|name of|coverage$|joined|founder|co-founder|ex-|formerly)\b|:\s*\S|\d{5}|@", re.I)
 _PERSON = re.compile(r"^(mr|ms|mrs|dr)\.?\s", re.I)
 
 
@@ -287,6 +298,8 @@ class GenericPage(Adapter):
         # The careers page often only links to the list of openings.
         browse = page.url
         for link in career_links(page.text, page.url):
+            if NOT_LISTING.search(link):
+                continue
             if DEEP_HREF.search(link) and link.rstrip("/") != page.url.rstrip("/") and registrable_domain(link) == registrable_domain(page.url):
                 browse = link
                 try:

@@ -15,6 +15,7 @@ FULL_SCAN_EVERY = 6            # very large boards are read completely every N h
 BROWSER_EVERY = 6              # companies that need the headless browser are read every N hours
 BROWSER_WORKERS = 8
 BROWSER_TIMEOUT = 80           # seconds for one page, including the 1 request/second waits
+EXPERIENCE_YEARS = (1, 5)      # keep a job only if its experience range contains one of these years
 CLOSE_GRACE_HOURS = 48         # HTML-scraped jobs close after this long without a sighting
 
 COMPANY_FIELDS = ["company", "category", "careers_url", "ats", "ats_url", "region", "active", "note"]

@@ -32,7 +32,7 @@ def main():
         ok[c["Category"]] += str(c["Last status"]).startswith("OK")
         some[c["Category"]] += bool(c["Jobs found"])
     table(["Company group", "Active", "Read OK", "With matching jobs"], [(k, n, ok[k], some[k]) for k, n in Counter(c["Category"] for c in active).most_common()])
-    table(["Needs Attention", "Sources"], Counter(a["Type"] for a in attention).most_common())
+    table(["Check Manually", "Sources"], Counter(r["What happened"] for r in store.read_table("Check Manually")).most_common())
     table(["Failure reason", "Sources"], Counter(str(a["Reason"]).split(" - ")[0][:60] for a in attention if a["Type"] == "Failed").most_common(12))
 
 

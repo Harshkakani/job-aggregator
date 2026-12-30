@@ -107,3 +107,34 @@ async def test_closed_domain_leaves_the_rest_for_a_later_run(monkeypatch):
     rows = attention_rows([company], out, {}, [], NOW)
     assert rows[0][:2] == ["Domain: greenhouse.io", "Rate limited"] and "Acme" in rows[0][3]
     assert "rate limited" in company_rows([company], out, {"Acme": {"Last status": "OK"}}, NOW)[0][5]
+
+
+async def test_experience_is_read_once_and_unread_jobs_wait(monkeypatch):
+    from core.pipeline import enrich, split_by_experience
+    from dedupe import merge_jobs
+    calls = []
+
+    async def detail(ctx, job):
+        calls.append(job.title)
+        job.description = "Requires 8-10 years of experience"
+    monkeypatch.setattr(REGISTRY["generic"], "detail", detail)
+
+    def outcome():
+        job = Job("Acme", "Valuation Analyst", "https://acme.test/jobs/1", "Mumbai", "1", ats="generic", scope="acme")
+        return Outcome(make(ats="generic"), OK, relevant=[job])
+    out = outcome()
+    await enrich(Context(None), [out], {}, budget=0)
+    assert not calls and [len(x) for x in split_by_experience(merge_jobs(out.relevant))] == [0, 0, 1]
+    out = outcome()
+    await enrich(Context(None), [out], {}, budget=9)
+    assert len(calls) == 1 and [len(x) for x in split_by_experience(merge_jobs(out.relevant))] == [0, 1, 0]
+    out = outcome()
+    await enrich(Context(None), [out], {"generic:acme:1": "8-10 years"}, budget=9)
+    assert len(calls) == 1 and [len(x) for x in split_by_experience(merge_jobs(out.relevant))] == [0, 1, 0]
+
+
+def test_check_list_shows_unread_and_empty_companies_only():
+    from core.health import check_rows
+    companies = [make("Bad", ats=""), make("Empty", ats="generic"), make("Good")]
+    outcomes = [Outcome(companies[0], FAILED, "http error"), Outcome(companies[1], OK, adapter="html"), Outcome(companies[2], OK, adapter="greenhouse")]
+    assert [(r[0], r[3]) for r in check_rows(company_rows(companies, outcomes, {}, NOW), NOW)] == [("Bad", "Could not read"), ("Empty", "No openings seen")]

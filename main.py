@@ -23,11 +23,12 @@ from adapters import REGISTRY, Context
 from adapters.gmail_alerts import enabled as gmail_enabled
 from config import CLOSE_GRACE_HOURS, FETCH_BUDGET, load_boards, load_companies
 from core.browser import Browser
-from core.health import attention_rows, company_rows
+from core.health import attention_rows, check_rows, company_rows
 from core.http import Http
 from core.models import Company
-from core.pipeline import FAILED, OK, Plan, enrich, fetch_all
+from core.pipeline import FAILED, OK, Plan, enrich, fetch_all, split_by_experience
 from dedupe import merge_jobs, url_key
+from normalize import NOT_STATED
 from normalize.text import IST
 from sheets.state import HEADERS, diff, from_serial, index_rows, new_row, to_serial
 
@@ -70,12 +71,13 @@ async def run(args) -> int:
     for c in companies:
         if c.ats == "gmail":
             c.active, c.note = gmail_enabled(), "off until the README's Gmail steps are done"
-    store, rows, table, old_attention = None, [], [], []
+    store, rows, table, old_attention, filtered = None, [], [], [], []
     if not args.dry_run:
         from sheets import SheetStore
         store = SheetStore(os.environ["GOOGLE_SHEET_ID"])
         store.ensure_tabs()
         rows, table, old_attention = store.read_jobs(), store.read_table("Companies"), store.read_table("Needs Attention")
+        filtered = store.read_table("Filtered Out")
         companies = merge_sheet_companies(companies, table)
     previous = {str(r["Company"]): {"adapter": r["Adapter used"], "last_ok": from_serial(r["Last OK (IST)"]),
                                   "empty": r["Adapter used"] == "playwright" or not r["All postings seen"]} for r in table}
@@ -97,19 +99,24 @@ async def run(args) -> int:
         try:
             outcomes = await fetch_all(ctx, chosen, plan, args.budget)
             extra = {} if args.detail_budget is None else {"budget": args.detail_budget}
-            read = await enrich(ctx, outcomes, set(index_rows(rows)), **extra)
+            known = {str(r["Key"]): str(r["Experience (as posted)"]) for r in filtered}
+            known |= {key: str(row["Experience (as posted)"]) for key, row in index_rows(rows).items()}
+            read = await enrich(ctx, outcomes, known, **extra)
         finally:
             if browser:
                 await browser.close()
         requests = http.requests
     jobs = [j for o in outcomes for j in o.relevant]
-    records = merge_jobs(jobs)
+    found = merge_jobs(jobs)
+    records, dropped, waiting = split_by_experience(found)
     checked = {o.label: o.structured for o in outcomes if o.state == OK and o.complete}
     alive = {url_key(u) for o in outcomes for u in o.alive}
     raw = sum(o.raw for o in outcomes)
     failed = [o for o in outcomes if o.state == FAILED]
     log.info("fetched %d postings with %d requests; %d relevant, %d after dedupe, %d descriptions read; %d sources failed",
-             raw, requests, len(jobs), len(records), read, len(failed))
+             raw, requests, len(jobs), len(found), read, len(failed))
+    log.info("experience filter: %d kept (%d not stated), %d outside the range, %d waiting for their description", len(records),
+             sum(r.experience == NOT_STATED for r in records), len(dropped), len(waiting))
 
     if store is None:
         write_dry_run(records, outcomes, now)
@@ -122,7 +129,10 @@ async def run(args) -> int:
         store.append_jobs(changes.new)
         today = store.write_today(now)
         latest = {str(r["Company"]): r for r in store.read_table("Companies")}  # re-read: the user may have edited it meanwhile
-        store.write_companies(company_rows(companies, outcomes, latest, now))
+        overview = company_rows(companies, outcomes, latest, now)
+        store.write_companies(overview)
+        store.write_check(check_rows(overview, now))
+        store.write_filtered(filtered_rows(filtered, dropped, now))
         store.write_attention(attention_rows(companies, outcomes, latest, old_attention, now))
         errors = Counter(o.reason.split(" - ")[0][:40] for o in failed)
         store.append_runlog([to_serial(now), round(time.monotonic() - began), raw, len(changes.new), len(changes.closed), len(failed), len(records),
@@ -131,6 +141,18 @@ async def run(args) -> int:
         log.info("sheet updated: %d new, %d closed, %d reopened, %d in Today", len(changes.new), len(changes.closed), len(changes.reopened), today)
     log.info("done in %.0fs", time.monotonic() - began)
     return 0 if any(o.state == OK for o in outcomes) else 1
+
+
+def filtered_rows(old: list[dict], dropped, now: datetime, keep_days: int = 30) -> list[list]:
+    """Remember what was filtered out and why, so that its description is not read again every hour."""
+    stamp, table = to_serial(now), {}
+    for r in old:
+        if isinstance(r["Last seen (IST)"], (int, float)) and stamp - r["Last seen (IST)"] <= keep_days:
+            table[str(r["Key"])] = [r["Key"], r["Company"], r["Title"], r["Experience (as posted)"], r["Last seen (IST)"]]
+    for rec in dropped:
+        for job in rec.jobs:
+            table[job.uid] = [job.uid, rec.company, rec.title, rec.experience, stamp]
+    return list(table.values())
 
 
 def write_dry_run(records, outcomes, now) -> None:

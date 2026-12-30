@@ -17,6 +17,8 @@ TODAY_HEADERS = HEADERS[:13]
 COMPANY_HEADERS = ["Company", "Category", "Careers URL", "Detected ATS", "Adapter used", "Last status", "Jobs found", "Active (Y/N)",
                    "All postings seen", "Last OK (IST)", "Last non-zero count", "ATS board URL"]
 ATTENTION_HEADERS = ["Company / source", "Type", "Reason", "What was tried", "URL", "First flagged (IST)", "Last checked (IST)"]
+CHECK_HEADERS = ["Company", "Category", "Careers page", "What happened"]
+SEEN_HEADERS = ["Key", "Company", "Title", "Experience (as posted)", "Last seen (IST)"]
 RUNLOG_HEADERS = ["Run time (IST)", "Duration (s)", "Jobs fetched", "New jobs", "Closed jobs", "Errors", "Relevant jobs", "Companies OK",
                   "Companies failed", "Trigger", "Notes"]
 DATETIME = {"type": "DATE_TIME", "pattern": "dd mmm yyyy hh:mm"}
@@ -25,10 +27,13 @@ TABS = {  # title: (headers, {column index: format}, {column index: width})
     "Today": (TODAY_HEADERS, {0: DATETIME, 6: DATE, 12: DATETIME}, {0: 130, 1: 170, 2: 330, 3: 140, 4: 200, 5: 130, 7: 260, 9: 260, 10: 160}),
     "All Jobs": (HEADERS, {0: DATETIME, 6: DATE, 12: DATETIME, 13: DATETIME},
                  {0: 130, 1: 170, 2: 330, 3: 140, 4: 200, 5: 130, 7: 260, 9: 260, 10: 160, 14: 130, 15: 260}),
+    "Check Manually": (CHECK_HEADERS, {}, {0: 240, 1: 300, 2: 420, 3: 200}),
     "Companies": (COMPANY_HEADERS, {9: DATETIME}, {0: 200, 1: 220, 2: 300, 5: 260, 11: 300}),
     "Needs Attention": (ATTENTION_HEADERS, {5: DATETIME, 6: DATETIME}, {0: 200, 1: 130, 2: 380, 3: 480, 4: 300}),
     "Run Log": (RUNLOG_HEADERS, {0: DATETIME}, {0: 130, 10: 400}),
+    "Filtered Out": (SEEN_HEADERS, {4: DATETIME}, {0: 260, 1: 200, 2: 330, 3: 160}),
 }
+HIDDEN = {"Needs Attention", "Filtered Out"}  # working data for the program; right-click any tab > Unhide to see them
 
 
 def open_client() -> gspread.Client:
@@ -79,6 +84,8 @@ class SheetStore:
             if title in fresh or not existing.get(title, {}).get("basicFilter"):
                 fmt.append({"setBasicFilter": {"filter": {"range": {"sheetId": self.tabs[title].id, "startRowIndex": 0, "startColumnIndex": 0,
                                                                     "endColumnIndex": len(headers)}}}})
+            if title in HIDDEN and title in fresh:
+                fmt.append({"updateSheetProperties": {"properties": {"sheetId": self.tabs[title].id, "hidden": True}, "fields": "hidden"}})
         blank = self.tabs.get("Sheet1")
         if blank is not None and not any(any(r) for r in blank.get_all_values()):
             fmt.append({"deleteSheet": {"sheetId": blank.id}})
@@ -168,6 +175,12 @@ class SheetStore:
 
     def write_attention(self, rows: list[list]) -> None:
         self._replace("Needs Attention", rows)
+
+    def write_check(self, rows: list[list]) -> None:
+        self._replace("Check Manually", rows)
+
+    def write_filtered(self, rows: list[list]) -> None:
+        self._replace("Filtered Out", rows)
 
     def append_runlog(self, row: list) -> None:
         ws = self.tabs["Run Log"]

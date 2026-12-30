@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from normalize import categorise, company_key, extract_experience, is_relevant, locate, parse_date, title_key
+from normalize import categorise, company_key, extract_experience, fits_experience, is_relevant, locate, parse_date, title_key
 
 KEEP = ["Equity Research Associate", "Research Analyst - BFSI", "Associate, Investment Banking", "Valuation Analyst", "M&A Analyst", "Financial Due Diligence - Manager",
         "Private Equity Associate", "Investment Analyst", "Portfolio Analyst", "Credit Research Analyst", "Fund Analyst", "Family Office - Investment Manager",
@@ -84,3 +84,21 @@ def test_noise_seen_in_the_first_live_run():
         assert not is_relevant(title), title
     for title in ("Credit Analyst - Commercial Banking", "Portfolio Manager", "Opening For Senior Rating Analyst", "Director / VP - Family office", "Associate - Investments"):
         assert is_relevant(title), title
+
+
+@pytest.mark.parametrize("text, keep", [("2-5 years", True), ("4 to 7 years", True), ("5+ years", True), ("0-1 year", True), ("3+ years", True), ("up to 3 years", True), ("Minimum of 5 years", True),
+                                        ("5-8 years", True), ("two to four years", True), ("6+ years", False), ("8–12 years", False), ("At least 6 years", False), ("10 years", False), ("6 or more years", False)])
+def test_experience_filter_keeps_ranges_touching_one_to_five(text, keep):
+    assert fits_experience(text, "Analyst") is keep
+
+
+@pytest.mark.parametrize("title, keep", [("Investment Analyst", True), ("Associate Vice President", True), ("Manager - Valuations", True), ("Vice President - M&A", False),
+                                         ("Associate Director", False), ("Head of Research", False), ("Summer Analyst 2027", False)])
+def test_title_decides_when_experience_is_not_stated(title, keep):
+    assert fits_experience("Not stated", title) is keep
+
+
+def test_first_requirement_wins_and_company_history_is_ignored():
+    assert extract_experience("10+ years of experience including 3-5 years in M&A") == "10+ years"
+    assert extract_experience("Our firm has over 15 years of experience. You need 2 years of relevant experience") == "2 years"
+    assert extract_experience("Experience required - 3-6 yrs") == "3-6 yrs"

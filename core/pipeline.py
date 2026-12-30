@@ -9,13 +9,13 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from adapters import REGISTRY, Context
-from config import BROWSER_EVERY, BROWSER_TIMEOUT, BROWSER_WORKERS, DETAIL_BUDGET, FETCH_BUDGET, FULL_SCAN_EVERY, LANE_WIDTH, SOURCE_TIMEOUT
+from config import BROWSER_EVERY, BROWSER_TIMEOUT, BROWSER_WORKERS, DETAIL_BUDGET, EXPERIENCE_YEARS, FETCH_BUDGET, FULL_SCAN_EVERY, LANE_WIDTH, SOURCE_TIMEOUT
 from core.browser import Browser
 from core.http import Blocked, CrawlDelay, FetchError, Http, HttpStatus, NetworkError, RobotsDisallowed, registrable_domain
 from core.models import Company, FetchResult, Job
-from dedupe import url_key
+from dedupe import Record, id_keys, url_key
 from detect.crawl import detect
-from normalize import categorise, extract_experience, is_relevant, locate
+from normalize import NOT_STATED, categorise, experience_range, extract_experience, fits_experience, is_relevant, locate
 
 log = logging.getLogger("pipeline")
 
@@ -250,33 +250,55 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
     return outcomes
 
 
-async def enrich(ctx: Context, outcomes: list[Outcome], known: set[str], budget: float = DETAIL_BUDGET) -> int:
-    """Read the description of new jobs to fill in experience, full location and date. Returns how many were read."""
+async def enrich(ctx: Context, outcomes: list[Outcome], known: dict[str, str], budget: float = DETAIL_BUDGET) -> int:
+    """Read the description of jobs whose experience requirement is not known yet; it also gives the full location and date.
+    `known` maps job keys to the experience found in earlier runs, so no description is read twice. Jobs that do not fit in
+    the time budget stay `pending` and are read by a later run. Returns how many were read."""
     lanes: dict[str, list[tuple[Outcome, Job]]] = {}
     for out in outcomes:
         for job in out.relevant:
-            job.experience = job.experience or extract_experience(job.description)
+            stated = experience_range(job.experience) and job.experience
+            earlier = next((known[k] for k in id_keys(job) if known.get(k)), "")
+            job.experience = stated or extract_experience(job.title) or extract_experience(job.description) or earlier
             adapter = REGISTRY.get(job.ats)
-            fresh = job.uid not in known and "url:" + url_key(job.url) not in known
-            if fresh and adapter and adapter.has_detail and not (job.experience and job.location and job.posted):
+            if job.experience:
+                if not earlier and not job.location and adapter and adapter.has_detail and fits_experience(job.experience, job.title, *EXPERIENCE_YEARS):
+                    lanes.setdefault(registrable_domain(job.url), []).append((out, job))
+                continue
+            if adapter and adapter.has_detail:  # a listing often carries only a short summary, so read the full text
+                job.pending = True
                 lanes.setdefault(registrable_domain(job.url), []).append((out, job))
+            else:
+                job.experience = NOT_STATED
     deadline, count = time.monotonic() + budget, 0
 
     async def lane(items) -> None:
         nonlocal count
+        refused = False
         for out, job in items:
             left = deadline - time.monotonic()
             if left <= 0:
                 return
-            try:
-                await asyncio.wait_for(REGISTRY[job.ats].detail(ctx, job), min(left + 1, 45))
-                count += 1
-            except (FetchError, asyncio.TimeoutError, KeyError, TypeError, ValueError, AttributeError) as exc:
-                log.debug("detail failed for %s: %s", job.url, exc)
-                if isinstance(exc, (Blocked, RobotsDisallowed)):
-                    return
-            job.experience = job.experience or extract_experience(job.description)
+            if not refused:
+                try:
+                    await asyncio.wait_for(REGISTRY[job.ats].detail(ctx, job), min(left + 1, 45))
+                    count += 1
+                except (FetchError, asyncio.TimeoutError, KeyError, TypeError, ValueError, AttributeError) as exc:
+                    log.debug("detail failed for %s: %s", job.url, exc)
+                    if isinstance(exc, CrawlDelay) or isinstance(exc, asyncio.TimeoutError):
+                        continue
+                    refused = isinstance(exc, (Blocked, RobotsDisallowed))
+            stated = experience_range(job.experience) and job.experience  # the listing or page data may give it directly
+            job.experience, job.pending = stated or extract_experience(job.description) or NOT_STATED, False
     await asyncio.gather(*(lane(items) for items in lanes.values()))
     for out in outcomes:
         out.relevant = select(out.company, out.relevant)  # a fuller location or title can change the verdict
     return count
+
+
+def split_by_experience(records: list[Record]) -> tuple[list[Record], list[Record], list[Record]]:
+    """(wanted, outside the experience range, still waiting for their description)"""
+    keep, drop, wait = [], [], []
+    for rec in records:
+        (wait if rec.pending else keep if fits_experience(rec.experience, rec.title, *EXPERIENCE_YEARS) else drop).append(rec)
+    return keep, drop, wait

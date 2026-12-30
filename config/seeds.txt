@@ -221,6 +221,7 @@ Balyasny | https://www.bamfunds.com/careers | GL
 ExodusPoint | https://www.exoduspoint.com/careers | GL
 Schonfeld | https://www.schonfeld.com/careers | GL
 [Research KPOs, ratings & data]
+Embark GCC | https://embarkgcc.zohorecruit.in/jobs/careers | IN
 Credit Saison India | https://creditsaisonin-talent.freshteam.com/jobs | IN
 FactEntry | https://factentry.keka.com/careers | IN
 Oxane Partners | https://oxanepartners.zohorecruit.in/jobs/Careers | IN
@@ -483,6 +484,7 @@ British International Investment | https://www.bii.co.uk/en/careers/ | GL
 IFC / World Bank | https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup | GL
 ADIA | https://www.adia.ae/en/careers | GL
 [VC funds]
+Wavemaker Partners | https://wavemakerpartners.careers-page.com/ | GL
 Blue Ashva Capital | https://blueashvacapital.zohorecruit.in/jobs/Careers | IN
 Acumen | https://job-boards.greenhouse.io/acumen | GL
 Peak XV Partners | https://www.peakxv.com/careers | IN
@@ -557,6 +559,7 @@ All In Capital | https://allincapital.vc/ | IN
 Seafund | https://www.seafund.in/ | IN
 Equanimity Ventures | https://equanimityinvestments.com/ | IN
 [Gulf & Singapore]
+Abu Dhabi Islamic Bank (ADIB) | https://hciq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1 | GL
 Abu Dhabi Investment Council | https://apply.workable.com/abu-dhabi-investment-council | GL
 AHS Properties (family office) | https://apply.workable.com/ahsproperties | GL
 Mana Family Office | https://apply.workable.com/manaventures | GL

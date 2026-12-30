@@ -57,3 +57,65 @@ AlphaGrep | greenhouse | https://boards.greenhouse.io/alphagrepsecurities |
 TresVista | ripplehire | https://tresvista.ripplehire.com/candidate/?token=oQ3PlEY1xyBJV58yx8ye |
 Guidepoint | greenhouse | https://boards.greenhouse.io/guidepoint |
 DSP Mutual Fund | freshteam | https://dspim.freshteam.com/jobs |
+Angel One | mynexthire | https://angelone.mynexthire.com/employer/jobs |
+Alvarez & Marsal | generic | https://careers.alvarezandmarsal.com/search/jobs |
+Ambit | generic | https://www.ambit.co/opportunities/ |
+Anand Rathi | generic | https://rathi.com/current-openings |
+Arihant Capital | generic | https://www.arihantcapital.com/career-job |
+Brickwork Ratings | generic | https://www.brickworkratings.com/JobOpening.aspx |
+BDO RISE | generic | https://www.bdo.in/en-gb/careers/new-job-openings |
+Hem Securities | generic | https://www.hemsecurities.com/AboutUs/Careers |
+iRage | generic | https://www.irage.in/join-us |
+Endowus | generic | https://endowus.careers-page.com/ |
+Syfe | generic | https://syfe.careers-page.com/ |
+Religare Broking | generic | https://religarebroking.myadrenalin.com/CANDMICROSITE/ |
+Westbridge Capital | generic | https://www.westbridgecap.com/careers/opportunities |
+Purnartha | generic | https://www.purnartha.com/career |
+RBSA Advisors | generic | https://rbsa.in/career |
+Choice Equity Broking | generic | https://hrconnect.qandle.com/#/jobs |
+B&K Securities | generic | https://bksec.com/careers/ |
+EFG Hermes | generic | https://careers.efghldg.com/Home/Index/en |
+Principal Global | generic | https://www.principal.com/about-us/careers |
+Haribhakti | generic | https://haribhakti.co.in/ |
+BTG Advaya / BTG Advisory India | generic | https://www.btgadvaya.com/careers |
+Amicus Capital | generic | https://www.amicuscapital.in/ |
+Veda Corporate Advisors | generic | https://vedacorp.com/ |
+Sabre Partners | generic | https://sabre-partners.com/ |
+Sixth Sense Ventures | generic | https://sixthsenseventures.com/ |
+Beams Fintech Fund | generic | https://beams.vc/ |
+India Value / Samara Capital | generic | https://www.samara-capital.com/ |
+Baroda BNP Paribas MF | generic | https://www.barodabnpparibasmf.in/ |
+Kotak Alternate Assets | generic | https://kotakalts.com/ |
+A91 Partners | generic | https://www.a91partners.com/ |
+Marcellus | generic | https://marcellus.in/ |
+Stellaris Venture Partners | generic | https://www.stellarisvp.com/ |
+360 ONE | generic | https://www.360.one/ |
+ChrysCapital | generic | https://chryscapital.com/ |
+Prime Venture Partners | generic | https://www.primevp.in/ |
+Kalaari Capital | generic | https://kalaari.com/ |
+Fireside Ventures | generic | https://firesideventures.com/ |
+Nexus Venture Partners | generic | https://www.nexusvp.com/ |
+Abakkus | generic | https://abakkusinvest.com/en |
+Speciale Invest | generic | https://www.specialeinvest.com/ |
+Gaja Capital | generic | https://gajacapital.com/ |
+100X.VC | generic | https://www.100x.vc/ |
+RTP Global | generic | https://rtp.vc/ |
+o3 Capital | generic | https://www.o3capital.com/ |
+Scripbox | generic | https://scripbox.com/ |
+Alteria Capital | generic | https://alteriacapital.com/ |
+Vertex Ventures | generic | https://www.vertexventures.sg/ |
+Ladderup | generic | https://www.ladderup.com/ |
+LetsVenture | generic | https://lvxventures.com/ |
+Eversource Capital | generic | https://eversourcecapital.com/ |
+Trifecta Capital | generic | https://www.trifectacapital.in/ |
+Aavishkaar Capital | generic | https://aavishkaarcapital.in/ |
+Jungle Ventures | generic | https://www.jungle.vc/ |
+General Catalyst India | generic | https://www.generalcatalyst.com/ |
+Trendlyne | generic | https://trendlyne.com/ |
+IMAP India | generic | https://www.imap.com/en |
+ADQ | generic | https://www.adq.ae/ |
+Goldman Sachs | oracle | https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring |
+Arcesium | greenhouse | https://boards.greenhouse.io/arcesiumllc |
+Morningstar | workday | https://morningstar.wd5.myworkdayjobs.com/morningstar |
+Morningstar Sustainalytics | - | | Covered by the Morningstar row (same careers site)
+Dubai Investments | oracle | https://fa-evue-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1 |

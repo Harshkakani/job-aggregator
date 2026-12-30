@@ -50,6 +50,7 @@ SAMPLES = {
     "quintedge": ("https://jobs.quintedge.com", "GL"),
     "freshteam": ("https://dspim.freshteam.com/jobs", "IN"),
     "taleo": ("https://iaea.taleo.net/careersection/ex/jobsearch.ftl", "GL"),
+    "mynexthire": ("https://angelone.mynexthire.com/employer/jobs", "IN"),
     "vccareers": ("https://venturecapitalcareers.com/jobs", "GL"),
 }
 

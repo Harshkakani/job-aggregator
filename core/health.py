@@ -44,6 +44,20 @@ def company_rows(companies: list[Company], outcomes: list[Outcome], latest: dict
     return rows
 
 
+def check_rows(company_table: list[list], now: datetime, fresh_days: int = 3) -> list[list]:
+    """Sources that gave no usable listing lately, for the user to look at by hand. Built from company_rows() output."""
+    today, rows = to_serial(now), []
+    for name, category, careers, _, adapter, status, _, active, raw, last_ok, _, ats_url in company_table:
+        if active != "Y":
+            continue
+        link = ats_url if str(careers).rstrip("/").count("/") <= 2 and ats_url else careers or ats_url
+        if not isinstance(last_ok, (int, float)) or today - last_ok > fresh_days:
+            rows.append([name, category, link, "No careers page" if "no careers page" in str(status) else "Could not read"])
+        elif not _number(raw) and (adapter in ("playwright", "html", "generic") or str(status).startswith("FAILED")):
+            rows.append([name, category, link, "No openings seen"])
+    return sorted(rows, key=lambda r: (r[3], r[1], r[0].lower()))
+
+
 def attention_rows(companies: list[Company], outcomes: list[Outcome], latest: dict[str, dict], old_rows: list[dict], now: datetime) -> list[list]:
     """Columns follow sheets.store.ATTENTION_HEADERS. Sources not read in this run keep their earlier entry."""
     first = {(str(r["Company / source"]), str(r["Type"])): r for r in old_rows}

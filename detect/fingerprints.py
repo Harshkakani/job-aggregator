@@ -30,6 +30,7 @@ RULES: list[tuple[str, str, str]] = [
     ("avature", r"https?://([a-z0-9-]+)\.avature\.net/((?:[A-Za-z_-]+/)?[A-Za-z0-9_-]*[Cc]areers?[A-Za-z0-9_-]*)", "https://{0}.avature.net/{1}"),
     ("bamboohr", r"https?://(?!www|partners|documentation|help|api\b)([a-z0-9-]+)\.bamboohr\.com", "https://{0}.bamboohr.com/careers"),
     ("keka", r"https?://(?!www|help|developers|cdn|login|app\b)([a-z0-9-]+)\.keka\.com", "https://{0}.keka.com/careers"),
+    ("mynexthire", r"https?://(?!www)([a-z0-9-]+)\.mynexthire\.com", "https://{0}.mynexthire.com/employer/jobs"),
     ("darwinbox", r"https?://(?!www|assets|cdn)([a-z0-9-]+)\.darwinbox\.(in|com)", "https://{0}.darwinbox.{1}/ms/candidate/careers"),
     ("zoho", r"https?://(?!www|static|recruit|help)([a-z0-9-]+)\.zohorecruit\.(in|com|eu)(/jobs/[A-Za-z0-9_-]+)?", "https://{0}.zohorecruit.{1}{2}"),
     ("freshteam", r"https?://(?!www|assets)([a-z0-9-]+)\.freshteam\.com", "https://{0}.freshteam.com/jobs"),

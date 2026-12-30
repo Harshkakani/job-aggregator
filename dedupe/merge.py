@@ -7,7 +7,7 @@ from datetime import date
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from core.models import Job
-from normalize import company_key, title_key
+from normalize import NOT_STATED, company_key, title_key
 
 _TRACKING = re.compile(r"^(utm_\w+|gh_src|source|src|ref|referrer|lang|locale|iis|iisn|trk|fbclid|gclid|jobboard|codes|feedid)$", re.I)
 
@@ -42,6 +42,7 @@ class Record:
     sources: list[tuple[str, str]] = field(default_factory=list)  # (label, url)
     uids: set[str] = field(default_factory=set)
     jobs: list[Job] = field(default_factory=list)
+    pending: bool = False
 
 
 def id_keys(job: Job) -> list[str]:
@@ -78,7 +79,8 @@ def _to_record(group: list[Job]) -> Record:
     rec = Record(lead.company, lead.title, lead.category, lead.location, lead.city, "", None, lead.url, lead.uid, jobs=group)
     for job in group:
         rec.uids.update(id_keys(job))
-        rec.experience = rec.experience or job.experience
+        if job.experience and rec.experience in ("", NOT_STATED):
+            rec.experience = job.experience
         rec.location = rec.location or job.location
         if job.posted and (rec.posted is None or job.posted < rec.posted):
             rec.posted = job.posted
@@ -86,4 +88,5 @@ def _to_record(group: list[Job]) -> Record:
             rec.ats.append(job.ats)
         if (job.source, job.url) not in rec.sources:
             rec.sources.append((job.source, job.url))
+    rec.pending = rec.experience in ("", NOT_STATED) and any(j.pending for j in group)
     return rec

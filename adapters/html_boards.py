@@ -125,6 +125,13 @@ class RippleHire(Adapter):
 @register
 class Zoho(Adapter):
     name = "zoho"
+    has_detail = True
+
+    async def detail(self, ctx: Context, job: Job) -> None:
+        if not job.description:  # some boards leave it out of the list
+            page = (await ctx.http.get(job.url)).text
+            job.description = zoho_field(page, "Job_Description")
+            job.experience = job.experience or clean_text(zoho_field(page, "Work_Experience"))
 
     def parse(self, company: Company, page: str, host: str, site: str) -> list[Job]:
         m = re.search(r'<input[^>]*value="([^"]*)"[^>]*id="jobs"', page) or re.search(r'<input[^>]*id="jobs"[^>]*value="([^"]*)"', page)
@@ -149,6 +156,15 @@ class Zoho(Adapter):
         path = [p for p in urlsplit(company.ats_url).path.split("/") if p]
         site = path[1] if len(path) > 1 and path[0] == "jobs" else "Careers"
         return FetchResult(self.parse(company, (await ctx.http.get(f"https://{host}/jobs/{site}")).text, host, site))
+
+
+def zoho_field(page: str, name: str) -> str:
+    """One value from the escaped job record inside a Zoho job page."""
+    m = re.search(rf'{name}\\x22:\\x22(.*?)(?<!\\)\\x22,\\x22', page, re.S)
+    text = m.group(1) if m else ""
+    for _ in range(3):
+        text = re.sub(r"\\+x([0-9a-fA-F]{2})|\\+u([0-9a-fA-F]{4})", lambda k: chr(int(k[1] or k[2], 16)), text)
+    return re.sub(r"\\+(.)", r"\1", text)
 
 
 @register

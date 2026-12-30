@@ -35,6 +35,7 @@ class Job:
     region: str = "GL"
     category: str = ""
     city: str = ""
+    pending: bool = False    # the description still has to be read, so the experience is not known yet
     detail: dict = field(default_factory=dict)  # adapter data for the optional detail request
 
     @property
