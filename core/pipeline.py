@@ -93,6 +93,8 @@ async def fetch_one(ctx: Context, company: Company) -> tuple[FetchResult, str]:
                 result.adapter = result.adapter or company.ats
                 return result, company.ats
             except (FetchError, KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+                if isinstance(exc, CrawlDelay):
+                    raise SourceFailed(exc, tried)
                 error = exc
                 tried.append(f"{company.ats}: {describe(exc)}")
         if company.origin == "board" or not company.careers_url or company.careers_url == company.ats_url:
@@ -200,7 +202,6 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
     for company in companies:
         lanes.setdefault(registrable_domain(company.ats_url or company.careers_url or company.name), []).append(company)
     outcomes: list[Outcome] = []
-    retried: set[str] = set()
     deadline = time.monotonic() + budget
     gate = asyncio.Semaphore(120)
     waiting: asyncio.Queue[Outcome | None] = asyncio.Queue()
@@ -211,6 +212,7 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
             left = deadline - time.monotonic()
             if left <= 1:
                 outcomes.append(Outcome(company, reason="run time budget reached; will be read next run"))
+                report(outcomes[-1])
                 continue
             async with gate:
                 task = asyncio.ensure_future(run_source(ctx, company, plan))
@@ -219,11 +221,6 @@ async def fetch_all(ctx: Context, companies: list[Company], plan: Plan, budget: 
                     task.cancel()
                 outcomes.append(await task)
             o = outcomes[-1]
-            if o.state == FAILED and "429" in o.reason and company.name not in retried and deadline - time.monotonic() > 60:
-                retried.add(company.name)  # the whole domain has slowed down by now, so try once more at the end
-                outcomes.pop()
-                queue.append(company)
-                continue
             if o.needs_browser and ctx.browser is not None:
                 waiting.put_nowait(o)
                 continue

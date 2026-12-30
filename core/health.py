@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from core.http import registrable_domain
 from core.models import Company
 from core.pipeline import FAILED, OK, SKIPPED, Outcome
 from sheets.state import to_serial
@@ -37,7 +38,7 @@ def company_rows(companies: list[Company], outcomes: list[Outcome], latest: dict
             best = o.raw or best
         elif o.state == FAILED:
             status = "FAILED: " + o.reason[:200]
-        elif not status or status == "Not run yet":
+        elif not status or status == "Not run yet" or "rate limited" in o.reason or status.startswith(("Waiting", "FAILED: blocked by site - HTTP 429")):
             status = "Waiting: " + o.reason
         rows.append([c.name, c.category, c.careers_url, c.ats or "unknown", adapter, status, found, active, raw, last_ok, best, c.ats_url])
     return rows
@@ -68,10 +69,17 @@ def attention_rows(companies: list[Company], outcomes: list[Outcome], latest: di
     for adapter, (current, before) in by_adapter.items():
         if current == 0 and before > 0:
             add(f"Adapter: {adapter}", "Adapter returned nothing", f"Every {adapter} source returned 0 postings; before it was {before}. The adapter probably needs fixing.", adapter, "")
+    limited: dict[str, list[str]] = {}
+    for o in outcomes:
+        if o.state == SKIPPED and o.reason.startswith("rate limited"):
+            limited.setdefault(registrable_domain(o.company.ats_url or o.company.careers_url), []).append(o.company.name)
+    for domain, names in limited.items():
+        add(f"Domain: {domain}", "Rate limited", f"HTTP 429: the site limited this run, so {len(names)} sources on it were not read. "
+            "They go first in later runs.", "slower pace, one pause, then stopped. Waiting: " + ", ".join(sorted(names)), f"https://{domain}")
     handled = {o.company.name for o in outcomes if o.state != SKIPPED}
     active = {c.name for c in companies if c.active}
     for (name, kind), old in first.items():
         if name in active and name not in handled:
             rows.append([old[k] for k in ("Company / source", "Type", "Reason", "What was tried", "URL", "First flagged (IST)", "Last checked (IST)")])
-    order = {"Adapter returned nothing": 0, "Zero jobs (had some before)": 1, "Failed": 2}
+    order = {"Adapter returned nothing": 0, "Zero jobs (had some before)": 1, "Rate limited": 2, "Failed": 2}
     return sorted(rows, key=lambda r: (order.get(r[1], 3), str(r[0]).lower()))

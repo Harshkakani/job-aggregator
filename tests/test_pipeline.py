@@ -92,16 +92,18 @@ async def test_fallback_after_ats_failure_never_counts_as_a_complete_read(monkey
     assert out.state == OK and out.raw == 1 and not out.complete and "blocked" in out.ats_error
 
 
-async def test_rate_limited_source_gets_a_second_try(monkeypatch):
-    from core.pipeline import fetch_all
-    calls = []
+async def test_closed_domain_leaves_the_rest_for_a_later_run(monkeypatch):
+    from core.health import attention_rows, company_rows
+    from core.http import RateLimited
+    from core.pipeline import SKIPPED, fetch_all
 
-    async def flaky(ctx, company):
-        calls.append(company.name)
-        if len(calls) == 1:
-            raise Blocked("HTTP 429 (rate limited)")
-        return FetchResult([])
-    monkeypatch.setattr(REGISTRY["greenhouse"], "fetch", flaky)
-    company = make(origin="board")
+    async def closed(ctx, company):
+        raise RateLimited("greenhouse.io answered HTTP 429 twice")
+    monkeypatch.setattr(REGISTRY["greenhouse"], "fetch", closed)
+    company = make()
+    company.ats_url = "https://boards.greenhouse.io/acme"
     out = await fetch_all(Context(None), [company], Plan(NOW), budget=100)
-    assert calls == ["Acme", "Acme"] and [o.state for o in out] == [OK]
+    assert [o.state for o in out] == [SKIPPED]
+    rows = attention_rows([company], out, {}, [], NOW)
+    assert rows[0][:2] == ["Domain: greenhouse.io", "Rate limited"] and "Acme" in rows[0][3]
+    assert "rate limited" in company_rows([company], out, {"Acme": {"Last status": "OK"}}, NOW)[0][5]

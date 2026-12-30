@@ -19,7 +19,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from adapters import Context
+from adapters import REGISTRY, Context
 from adapters.gmail_alerts import enabled as gmail_enabled
 from config import CLOSE_GRACE_HOURS, FETCH_BUDGET, load_boards, load_companies
 from core.browser import Browser
@@ -79,6 +79,9 @@ async def run(args) -> int:
         companies = merge_sheet_companies(companies, table)
     previous = {str(r["Company"]): {"adapter": r["Adapter used"], "last_ok": from_serial(r["Last OK (IST)"]),
                                   "empty": r["Adapter used"] == "playwright" or not r["All postings seen"]} for r in table}
+    for r in table:
+        if r["Detected ATS"] in REGISTRY and r["Detected ATS"] != "generic" and r["Adapter used"] in ("playwright", "html") and not r["All postings seen"]:
+            previous[str(r["Company"])].update(last_ok=None, adapter="")  # only a fallback answered, with nothing: its real system is still unread
     chosen = [c for c in companies if c.active and (not args.only or any(o.lower() in c.name.lower() for o in args.only))
               and (not args.ats or c.ats in args.ats)]
     plan = Plan(now, args.full, previous)

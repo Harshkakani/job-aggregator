@@ -22,6 +22,8 @@ log = logging.getLogger("http")
 BOT_TOKEN = "FinanceJobsBot"
 USER_AGENT = f"{BOT_TOKEN}/1.0 (automated job-listing reader; max 1 request/second; respects robots.txt)"
 MIN_INTERVAL = 1.05
+DOMAIN_INTERVAL = {"myworkdayjobs.com": 3.0, "myworkdaysite.com": 3.0}  # 429s at 1 request/second from GitHub's servers
+QUIET = 75.0      # seconds of silence after a first 429
 MAX_WAIT = 75.0   # give up instead of queueing longer than this for a slot (sites with very long Crawl-delay)
 
 _extract = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
@@ -53,6 +55,12 @@ class CrawlDelay(FetchError):
     kind = "crawl-delay not elapsed"
 
 
+class RateLimited(CrawlDelay):
+    """The domain said "too many requests" twice, so nothing more is sent to it in this run."""
+
+    kind = "rate limited"
+
+
 class NetworkError(FetchError):
     kind = "network error"
 
@@ -75,21 +83,38 @@ class DomainLimiter:
         self._next: dict[str, float] = {}
         self.delays: dict[str, float] = {}
         self._slowed: dict[str, float] = {}
+        self.closed: set[str] = set()
+        self.sent: dict[str, int] = {}
+
+    def _check(self, domain: str) -> None:
+        if domain in self.closed:
+            raise RateLimited(f"{domain} answered HTTP 429 twice; no more requests to it in this run")
 
     async def wait(self, url: str) -> None:
         domain = registrable_domain(url)
+        self._check(domain)
         now = time.monotonic()
         slot = max(now, self._next.get(domain, 0.0))
         delay = self.delays.get(domain, 0.0)
         if delay > MAX_WAIT / 2 and slot - now > MAX_WAIT:
             raise CrawlDelay(f"{domain} asks for {delay:.0f}s between requests")
-        self._next[domain] = slot + max(self.interval, delay)
+        self._next[domain] = slot + max(self.interval, delay, DOMAIN_INTERVAL.get(domain, 0.0) if self.interval >= 1 else 0.0)
         if slot > now:
             await asyncio.sleep(slot - now)
+            self._check(domain)
+            if time.monotonic() < self._slowed.get(domain, 0.0) - 0.05:  # a 429 arrived while this request was queued
+                return await self.wait(url)
+        self.sent[domain] = self.sent.get(domain, 0) + 1
 
     def slow_down(self, url: str, pause: float) -> None:
-        """The site said "too many requests": everyone stops for the pause, then continues at half the speed."""
+        """First 429: the whole domain goes quiet, then continues at half the speed. Another one after that: stop for this run."""
         domain, now = registrable_domain(url), time.monotonic()
+        if domain in self._slowed and now >= self._slowed[domain]:
+            self.closed.add(domain)
+            log.warning("%s: second HTTP 429 after %d requests; stopping for this run", domain, self.sent.get(domain, 0))
+            return
+        if domain not in self._slowed:
+            log.warning("%s: HTTP 429 after %d requests; quiet for %.0fs", domain, self.sent.get(domain, 0), pause)
         if now >= self._slowed.get(domain, 0.0):  # several replies to one burst count once
             self.delays[domain] = min(max(self.interval, self.delays.get(domain, 0.0)) * 2, max(6.0, self.delays.get(domain, 0.0)))
             self._slowed[domain] = now + pause
@@ -238,7 +263,10 @@ class Http:
                     if resp.status_code == 429 and pause > 90:
                         raise Blocked(f"HTTP 429 (rate limited, asks to wait {pause:.0f}s) at {url}")
                     if resp.status_code == 429:
-                        self.limiter.slow_down(url, min(max(pause, 10.0 * attempt), 60.0))
+                        log.info("429 at %s, Retry-After: %s", url, resp.headers.get("retry-after"))
+                        self.limiter.slow_down(url, max(pause, QUIET))
+                        if registrable_domain(url) in self.limiter.closed:
+                            raise Blocked(f"HTTP 429 (rate limited) at {url}")
                     else:
                         await asyncio.sleep(min(pause, 20.0))
                     continue
